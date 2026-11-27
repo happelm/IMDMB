@@ -15,19 +15,19 @@ lab:
 
 **Background:** The synced users in Exercise 1.3 need a verified domain for their UPNs. Mail and device registration under your own domain depend on these records too.
 
-1. Entra admin center → Entra ID → Domain names → **Add custom domain**: add your domain and note the TXT value.
-2. On your lab host, open the ClouDNS panel `https://panel.cloudns.com` – it only accepts connections from the public IPs of the lab hosts. The trainer gives you the sign-in.
-3. ClouDNS panel → **Add new** → **Master Zone**: enter only your domain → **Create**. Wait until the zone is listed (2–3 minutes).
-4. In your zone → **Add new record** → type **TXT**: paste the value from Entra ID into **Points to** and save. Wait 1–2 minutes, then select **Verify** in Entra ID.
-5. Microsoft 365 admin center → Settings → Domains (**Show all**) → your domain (status **Incomplete setup**) → **Continue setup**.
-6. Create the records the wizard shows: MX, CNAME `autodiscover` and the SPF TXT record. Under **Advanced options** select **Intune and Mobile Device Management for Microsoft 365** and create both CNAMEs:
+1. Start in the Entra admin center under Entra ID → Domain names: select **Add custom domain**, enter your domain and keep the TXT value at hand.
+2. Open `https://panel.cloudns.com` on the lab host and sign in with the credentials from the trainer. The panel accepts connections only from the public IPs of the lab hosts.
+3. Create the zone: **Add new** → **Master Zone**, type nothing but your domain, then **Create**. The zone appears in the list after 2–3 minutes.
+4. Inside the zone, choose **Add new record** of type **TXT**, put the value from Entra ID into **Points to** and save. After 1–2 minutes, go back to Entra ID and select **Verify**.
+5. Switch to the Microsoft 365 admin center: Settings → Domains → **Show all**, open your domain (it says **Incomplete setup**) and select **Continue setup**.
+6. Add the records the wizard lists – MX, the CNAME `autodiscover` and the SPF TXT record. Then open **Advanced options**, select **Intune and Mobile Device Management for Microsoft 365** and add both CNAMEs:
 
    | Host | Points to |
    |---|---|
    | `enterpriseregistration` | `enterpriseregistration.windows.net` |
    | `enterpriseenrollment` | `enterpriseenrollment-s.manage.microsoft.com` |
 
-7. Finish the wizard.
+7. Complete the wizard.
 
 ### Checkpoint
 

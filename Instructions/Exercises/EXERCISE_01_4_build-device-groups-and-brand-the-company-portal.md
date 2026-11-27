@@ -15,20 +15,20 @@ lab:
 
 Name every object in English and give it a description.
 
-1. Entra admin center → Groups → New group: security group `All Windows 11 Devices`, membership type **Dynamic Device**, with this rule:
+1. In the Entra admin center under Groups → New group, create the security group `All Windows 11 Devices` with membership type **Dynamic Device** and this rule:
 
    ```text
    (device.deviceOSType -eq "Windows") and (device.deviceOSVersion -startsWith "10.0.2")
    ```
 
-2. Create a second dynamic device group `All Android Devices` with this rule:
+2. Add a second dynamic device group, `All Android Devices`, with this rule:
 
    ```text
    (device.deviceOSType -startsWith "Android")
    ```
 
-3. For user assignments in this course you use the synced group `Cloud Users` from Exercise 1.3 – no new user group needed.
-4. Intune admin center → Tenant administration → Customization → **Default** → Edit:
+3. You don't need a new user group: user assignments in this course go to `Cloud Users`, the group you synced in Exercise 1.3.
+4. In the Intune admin center, open Tenant administration → Customization, select the **Default** policy and edit it:
 
    | Setting | Value |
    |---|---|
@@ -39,8 +39,8 @@ Name every object in English and give it a description.
    | Privacy statement URL | Any URL (required) |
    | Hide Remove and Reset buttons on corporate Windows devices | **Yes** |
 
-5. Check the result on the Company Portal website.
-6. Optional: compare Intune admin center → Tenant administration → Terms and conditions with Entra admin center → Conditional Access → Terms of use.
+5. Open the Company Portal website and look at the result.
+6. Optional: put Intune admin center → Tenant administration → Terms and conditions next to Entra admin center → Conditional Access → Terms of use and compare the two.
 
 ### Checkpoint
 

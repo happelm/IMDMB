@@ -13,17 +13,17 @@ lab:
 
 **Goal:** Use Microsoft Entra Connect Sync on SRV1 to bring the users of `OU=Cloud` into Entra ID with password hash synchronization, then give User1 and User2 a license.
 
-1. DC1: Active Directory Domains and Trusts → right-click the top node **Active Directory Domains and Trusts** (not the domain) → Properties → add your custom domain from Exercise 1.2 as UPN suffix.
-2. DC1: Active Directory Users and Computers → `OU=Cloud`: change the UPN suffix of User1 and User2 to your custom domain.
-3. SRV1 (`TRAINING\Administrator`): sign in to the Entra admin center in Microsoft Edge. If you are asked to create a passkey, choose **Not now**.
-4. Entra admin center → Entra ID → Entra Connect → **Get started** → **Manage** → **Download Connect Sync Agent**, then start the installation.
-5. Choose **Customize**. Leave the required components unchanged.
-6. User sign-in: **Password Hash Synchronization**. Leave **Enable single sign-on** cleared. Sign in with your tenant admin; if Windows offers to register the device, choose **No, sign in to this app only**.
-7. Connect your directories: add `training.flane`, keep **Create new AD account** and enter `TRAINING\Administrator`.
-8. Microsoft Entra sign-in configuration: your custom domain shows **Verified**, `training.flane` shows **Not added**. Select **Continue without matching all UPN suffixes to verified domains** and keep `userPrincipalName` as the sign-in attribute.
-9. Domain and OU filtering: select only `OU=Cloud`. Don't use group filtering.
-10. Optional features: turn on **Password writeback**. Finish the wizard with an initial synchronization.
-11. Microsoft 365 admin center → Users → Active users: select User1 and User2 → **Manage product licenses** → **Assign more** → **Microsoft 365 E5**.
+1. On DC1, open Active Directory Domains and Trusts, right-click the top node **Active Directory Domains and Trusts** – not the domain – and under Properties add your custom domain from Exercise 1.2 as a UPN suffix.
+2. Still on DC1, go to `OU=Cloud` in Active Directory Users and Computers and switch User1 and User2 to the UPN suffix of your custom domain.
+3. Sign in to SRV1 as `TRAINING\Administrator` and open the Entra admin center in Microsoft Edge. Answer a passkey prompt with **Not now**.
+4. In the Entra admin center, go to Entra ID → Entra Connect, select **Get started** → **Manage** → **Download Connect Sync Agent** and run the installer.
+5. Pick **Customize** and keep the required components as they are.
+6. For user sign-in, select **Password Hash Synchronization** and keep **Enable single sign-on** cleared. Sign in with your tenant admin. When Windows offers to register the device, answer **No, sign in to this app only**.
+7. On Connect your directories, add `training.flane`, leave **Create new AD account** selected and enter `TRAINING\Administrator`.
+8. On Microsoft Entra sign-in configuration, your custom domain is **Verified** and `training.flane` is **Not added**. Select **Continue without matching all UPN suffixes to verified domains** and leave `userPrincipalName` as the sign-in attribute.
+9. On Domain and OU filtering, select `OU=Cloud` and nothing else. Group filtering stays off.
+10. On Optional features, turn on **Password writeback**, then let the wizard finish with an initial synchronization.
+11. In the Microsoft 365 admin center under Users → Active users, select User1 and User2, choose **Manage product licenses** → **Assign more** and add **Microsoft 365 E5**.
 
 ### Checkpoint
 

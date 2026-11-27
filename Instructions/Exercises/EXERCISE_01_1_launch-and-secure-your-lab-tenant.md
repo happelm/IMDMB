@@ -18,14 +18,14 @@ Work on the lab host only. The browser on your own notebook is usually signed in
 > [!IMPORTANT]
 > **Online participants (Fast Lane Remote Labs) – copy and paste:** copy with **Ctrl+Shift+Alt+C** and paste with **Ctrl+Shift+Alt+V**. The normal Ctrl+C / Ctrl+V don't work between your computer and the remote lab.
 
-1. Lab host: open `https://lms.godeploy.it` → **Register Now** and create your own account. **Sign in with Microsoft** usually fails – use the registration form.
-2. Register the product key you got from the trainer. Open the course and select **Launch Lab**. Provisioning takes a few minutes.
-3. Copy the user name and the *complete* password from **Office 365 Tenant Credentials** into Notepad – the password field scrolls, so make sure you get all of it. Ignore the VMs and lab instructions in the GoDeploy portal.
-4. Open the Microsoft 365 admin center (`admin.cloud.microsoft`) on your lab host and sign in as **MOD Administrator** with these credentials.
-5. Register MFA when you are asked. Any authenticator app works – for a non-Microsoft app choose **I want to use a different authenticator app**.
-6. Microsoft 365 admin center → Billing → Your products: your tenant has 20 Microsoft 365 E5 licenses and none are free.
-7. Microsoft 365 admin center → Users → Active users: delete two or three demo users, for example Megan Bowen, Lynne Robbins and Joni Sherman. **Never delete MOD Administrator.**
-8. Open the Entra admin center (`entra.microsoft.com`) and the Intune admin center (`intune.microsoft.com`) in the same window and check that both load.
+1. Go to `https://lms.godeploy.it` on the lab host and create an account of your own with **Register Now**. Use the registration form – **Sign in with Microsoft** fails in most cases.
+2. Enter the product key from the trainer, then start the course with **Launch Lab**. Give provisioning a few minutes.
+3. Under **Office 365 Tenant Credentials**, copy the user name and the password into Notepad. The password field scrolls – check that you have *all* of it. The VMs and lab instructions shown in GoDeploy aren't used in this course.
+4. Still on the lab host, sign in to the Microsoft 365 admin center (`admin.cloud.microsoft`) as **MOD Administrator** with those credentials.
+5. Set up MFA when the prompt appears. Any authenticator app will do; for an app that isn't from Microsoft, pick **I want to use a different authenticator app**.
+6. Look at Billing → Your products in the Microsoft 365 admin center: the tenant comes with 20 Microsoft 365 E5 licenses, and all of them are assigned.
+7. Free some licenses: under Users → Active users, delete two or three demo users such as Megan Bowen, Lynne Robbins and Joni Sherman. **MOD Administrator must stay.**
+8. In the same browser window, open the Entra admin center (`entra.microsoft.com`) and the Intune admin center (`intune.microsoft.com`) and make sure both load.
 
 ### Checkpoint
 
