@@ -11,42 +11,42 @@ lab:
 
 **Estimated time:** 60 minutes
 
-**Goal:** Deploy settings with a template, a custom OMA-URI, the settings catalog and the properties catalog, and narrow assignments with assignment filters.
+**Goal:** Push settings through a template, a custom OMA-URI, the settings catalog and the properties catalog, and use assignment filters to narrow down who gets them.
 
-All profiles: Intune admin center → Devices → Configuration → **Create** → **New policy** → platform **Windows 10 and later**.
+Every profile in this exercise starts in the Intune admin center under Devices → Configuration → **Create** → **New policy**, platform **Windows 10 and later**.
 
-1. Templates → **Device restrictions**: profile `Win CO Device Restrictions` with General → **End processes from Task Manager** = Block and Start → hide **Recently added apps** and **Most used apps**. Assign it to `All Windows 11 Devices`.
-2. Intune admin center → Tenant administration → **Assignment filters** → **Create** → **Managed devices**: filter `Win Corporate Devices`, platform **Windows 10 and later**, rule:
+1. Under Templates, pick **Device restrictions** and build the profile `Win CO Device Restrictions`: General → **End processes from Task Manager** = Block, and under Start hide **Recently added apps** and **Most used apps**. Assign it to `All Windows 11 Devices`.
+2. In the Intune admin center, go to Tenant administration → **Assignment filters** → **Create** → **Managed devices** and create the filter `Win Corporate Devices` for platform **Windows 10 and later** with this rule:
 
    ```text
    (device.deviceOwnership -eq "Corporate")
    ```
 
-   Select **Preview devices**: CL1, CL2 and CL3 are listed. Save the filter.
-3. Open `Win CO Device Restrictions` → Properties → Assignments → **Edit filter** → **Include filtered devices in assignment** → `Win Corporate Devices`.
-4. Templates → **Custom**: profile `Win CO CS Daily Reboot` with one OMA-URI setting, data type **String**, value: today at 18:00 in ISO 8601 format, for example `2026-10-20T18:00:00`. Assign it to `All Windows 11 Devices`.
+   Check **Preview devices** – it lists CL1, CL2 and CL3 – and save the filter.
+3. Back in `Win CO Device Restrictions`, go to Properties → Assignments → **Edit filter**, choose **Include filtered devices in assignment** and pick `Win Corporate Devices`.
+4. Under Templates, pick **Custom** and build the profile `Win CO CS Daily Reboot` with a single OMA-URI setting of data type **String**. As the value, enter today at 18:00 in ISO 8601 format, for example `2026-10-20T18:00:00`. Assign it to `All Windows 11 Devices`.
 
    ```text
    ./Device/Vendor/MSFT/Reboot/Schedule/DailyRecurrent
    ```
 
-5. **Settings catalog**: profile `Win CO SC OneDrive Settings` with OneDrive → **Silently sign in users to the OneDrive sync app with their Windows credentials** = Enabled. Assign it to `Cloud Users`.
-6. **Properties catalog**: profile `Win Inventory` with all property classes except Registry. Assign it to `All Windows 11 Devices`.
-7. CL3: Access work or school → your account → Info → **Sync**. Then check:
-    - Task Manager: **End task** is blocked.
-    - Access work or school → Info → **Create report**: the profiles are listed.
-8. Intune admin center → Devices → Windows → CL3 → **Device configuration**: status per profile. Open a profile → **Device assignment status** → **Generate report**.
+5. In the **Settings catalog**, build the profile `Win CO SC OneDrive Settings` and set OneDrive → **Silently sign in users to the OneDrive sync app with their Windows credentials** to Enabled. Assign it to `Cloud Users`.
+6. In the **Properties catalog**, build the profile `Win Inventory` with every property class except Registry. Assign it to `All Windows 11 Devices`.
+7. On CL3, select **Sync** under Access work or school → your account → Info, then check:
+    - In Task Manager, **End task** is blocked.
+    - Under Access work or school → Info → **Create report**, the profiles appear.
+8. In the Intune admin center, open Devices → Windows → CL3 → **Device configuration** for the status of each profile. Open one profile, go to **Device assignment status** and select **Generate report**.
 
 ### Checkpoint
 
-- [ ] All profiles show **Succeeded** for CL3
-- [ ] `Win Corporate Devices` preview lists CL1–CL3
-- [ ] CL3 restarts at 18:00
+- [ ] Every profile reports **Succeeded** for CL3
+- [ ] The preview of `Win Corporate Devices` shows CL1–CL3
+- [ ] At 18:00, CL3 restarts
 
-**Note:** A tenant can have up to 200 assignment filters. You can't mix user and device groups in exclusions – use a filter instead.
+### Good to know
 
-**Note:** Properties catalog data shows up in Resource Explorer after up to 24 hours.
+- **Filters:** a tenant holds up to 200 assignment filters. Exclusions can't mix user and device groups – that is what a filter is for.
+- **Properties catalog:** its data can take up to 24 hours to appear in Resource Explorer.
+- **Check-in:** a device checks in on its own about every 8 hours. A manual sync or a restart speeds that up; the portal status follows the device, never the reverse.
 
-**Note:** A device checks in about every 8 hours on its own. A manual sync or a restart speeds things up – the portal status follows the device, not the other way round.
-
-**Why:** Templates, settings catalog and custom OMA-URI all end up as CSP settings on the device. The CSP documentation on Learn tells you path, format and scope of every setting.
+**Background:** Whether template, settings catalog or custom OMA-URI – everything ends up as CSP settings on the device. The CSP documentation on Learn gives you path, format and scope for each setting.

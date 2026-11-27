@@ -11,21 +11,23 @@ lab:
 
 **Estimated time:** 30 minutes
 
-**Goal:** Analyze two GPOs with Group Policy analytics, migrate what Intune supports into a settings catalog policy and see the limits.
+**Goal:** Run two GPOs through Group Policy analytics, migrate the settings Intune supports into a settings catalog policy and find out where the limits are.
 
-1. DC1: Group Policy Management → `GPO-01` → **Save Report** → save as XML. Do the same for `GPO-02`.
-2. Copy both XML files to the vLab host (RDCMan clipboard).
-3. Intune admin center → Devices → Manage devices → **Group Policy analytics** → **Import**: upload both XML files.
-4. Open the report for `GPO-01`: about half of the settings are supported. SmartScreen settings are supported, the PUA setting is not.
-5. `GPO-01` → **Migrate**: select the supported settings and create the settings catalog policy `Win Migrated Defender Settings`. **Don't assign it** – it is your template.
-6. Open `Win Migrated Defender Settings` in Devices → Configuration: it is a normal settings catalog policy you can edit.
-7. Open the report for `GPO-02`: preferences and firewall settings are not supported.
+1. On DC1, open Group Policy Management, select `GPO-01` → **Save Report** and save it as XML. Repeat for `GPO-02`.
+2. Bring both XML files over to the vLab host using the RDCMan clipboard.
+3. In the Intune admin center, go to Devices → Manage devices → **Group Policy analytics**, select **Import** and upload both XML files.
+4. Open the `GPO-01` report. Roughly half of its settings are supported – the SmartScreen settings are, the PUA setting isn't.
+5. On `GPO-01`, choose **Migrate**, pick the supported settings and create the settings catalog policy `Win Migrated Defender Settings`. **Don't assign it** – it serves as your template.
+6. Look up `Win Migrated Defender Settings` under Devices → Configuration: it is an ordinary settings catalog policy that you can edit.
+7. Open the `GPO-02` report. Preferences and firewall settings are not supported.
 
 ### Checkpoint
 
-- [ ] Both GPOs are listed in Group Policy analytics with an MDM support percentage
-- [ ] `Win Migrated Defender Settings` exists without an assignment
+- [ ] Group Policy analytics lists both GPOs, each with an MDM support percentage
+- [ ] `Win Migrated Defender Settings` exists and has no assignment
 
-**Note:** Firewall rules don't come over – they belong in an Endpoint security firewall policy. Group Policy preferences have no CSP at all.
+### Good to know
 
-**Why:** Migrating a GPO 1:1 carries old decisions into the cloud. Use the report to decide what you still need.
+- **What stays behind:** firewall rules don't migrate – they go into an Endpoint security firewall policy. Group Policy preferences have no CSP whatsoever.
+
+**Background:** A 1:1 GPO migration carries old decisions into the cloud. Let the report help you decide what you still need.

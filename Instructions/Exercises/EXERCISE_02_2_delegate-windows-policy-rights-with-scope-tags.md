@@ -11,10 +11,10 @@ lab:
 
 **Estimated time:** 15 minutes
 
-**Goal:** Give a group of admins policy permissions for Windows devices only, with a built-in Intune role, a scope group and a scope tag.
+**Goal:** Let a group of admins manage policies for Windows devices only – using a built-in Intune role together with a scope group and a scope tag.
 
-1. Intune admin center → Tenant administration → Roles → All roles: open **Policy and Profile Manager** → Permissions and look at what the role can do.
-2. **Policy and Profile Manager** → Assignments → **Assign**:
+1. In the Intune admin center, go to Tenant administration → Roles → All roles, open **Policy and Profile Manager** → Permissions and review what the role is allowed to do.
+2. In **Policy and Profile Manager**, go to Assignments and select **Assign**:
 
    | Setting | Value |
    |---|---|
@@ -23,15 +23,16 @@ lab:
    | Scope groups | `All Windows 11 Devices` |
    | Scope tags | `Default` |
 
-3. Entra admin center → Roles & admins: find **Intune Administrator** and compare it with the Intune role from step 1.
+3. Switch to the Entra admin center, look up **Intune Administrator** under Roles & admins and compare it with the Intune role from step 1.
 
 ### Checkpoint
 
-- [ ] The assignment is listed under **Policy and Profile Manager** → Assignments
-- [ ] You can explain the difference between admin group, scope group and scope tag
+- [ ] **Policy and Profile Manager** → Assignments lists the new assignment
+- [ ] You can tell admin group, scope group and scope tag apart
 
-**Note:** Built-in Intune roles can't be changed. To change permissions, **Duplicate** a built-in role and edit the copy.
+### Good to know
 
-**Note:** Scope groups decide which users and devices an admin can target. Scope tags decide which objects (policies, apps, devices) an admin can see. An object without a tag has the tag `Default`.
+- **Built-in roles are fixed:** you can't edit them. **Duplicate** a built-in role and change the copy instead.
+- **Scope group vs. scope tag:** the scope group defines which users and devices an admin can target; the scope tag defines which objects (policies, apps, devices) the admin can see. Objects without a tag carry the tag `Default`.
 
-**Why:** Entra roles such as Intune Administrator work on the whole tenant. Intune roles with scope groups and scope tags limit an admin to part of the devices.
+**Background:** An Entra role such as Intune Administrator applies to the whole tenant. An Intune role with scope groups and scope tags narrows an admin down to a subset of the devices.

@@ -11,49 +11,47 @@ lab:
 
 **Estimated time:** 60 minutes
 
-**Goal:** Bring the domain-joined clients CL1 and CL2 to Microsoft Entra hybrid join and into Intune – and check both steps on the client.
+**Goal:** Take the domain-joined clients CL1 and CL2 to Microsoft Entra hybrid join and into Intune, and confirm both steps on the client itself.
 
-Already done: users synced and licensed (Exercise 1.3), MDM user scope **All** (Exercise 2.3). CL1 and CL2 are in `OU=Cloud`, but Connect Sync takes them to Entra ID only after they wrote their `userCertificate` in this lab.
+Done earlier: users are synced and licensed (Exercise 1.3) and the MDM user scope is **All** (Exercise 2.3). CL1 and CL2 already sit in `OU=Cloud`, yet Connect Sync exports them to Entra ID only once they have written their `userCertificate` – which happens in this lab.
 
-1. DC1: Group Policy Management → create a GPO `Intune Auto-Enrollment` and link it to `OU=Workstations` (under `OU=Cloud`, with the sub-OUs Finance for CL1 and Sales for CL2).
-2. Edit the GPO: Computer Configuration → Policies → Administrative Templates → Windows Components → MDM → **Enable automatic MDM enrollment using default Azure AD credentials** = Enabled, credential type **User Credential**.
-3. SRV1: start **Azure AD Connect** from the desktop → **Configure** → **Configure device options**. Sign in as Global Administrator; if Windows offers to register the device, choose **No, sign in to this app only**.
-4. **Configure Hybrid Microsoft Entra ID join** → **Windows 10 or later domain-joined devices** → forest `training.flane`, authentication service **Microsoft Entra ID**, enterprise admin `TRAINING\Administrator` → **Configure**. **Close the wizard afterwards** – an open wizard blocks the sync.
-5. CL1 and CL2: run `gpupdate /force`, then **restart** (signing out is not enough).
-6. SRV1: run a delta sync:
+1. On DC1, create a GPO named `Intune Auto-Enrollment` in Group Policy Management and link it to `OU=Workstations` (below `OU=Cloud`, with the sub-OUs Finance for CL1 and Sales for CL2).
+2. In the GPO, go to Computer Configuration → Policies → Administrative Templates → Windows Components → MDM, set **Enable automatic MDM enrollment using default Azure AD credentials** to Enabled and select the credential type **User Credential**.
+3. On SRV1, launch **Azure AD Connect** from the desktop and choose **Configure** → **Configure device options**. Sign in as Global Administrator; should Windows offer to register the device, pick **No, sign in to this app only**.
+4. Continue with **Configure Hybrid Microsoft Entra ID join** → **Windows 10 or later domain-joined devices**: forest `training.flane`, authentication service **Microsoft Entra ID**, enterprise admin `TRAINING\Administrator`, then **Configure**. **Close the wizard afterwards**, since an open wizard holds up the sync.
+5. On CL1 and CL2, run `gpupdate /force` and **restart** – signing out won't do.
+6. Back on SRV1, start a delta sync:
 
    ```powershell
    Start-ADSyncSyncCycle -PolicyType Delta
    ```
 
-7. SRV1: Synchronization Service → Operations: the delta import shows **2 updates** – CL1 and CL2. You see the changed objects, not the `userCertificate` attribute itself.
-8. Entra admin center → Devices → All devices: CL1 and CL2 show **Microsoft Entra hybrid joined** with registered **Pending**. To finish the join without waiting, on each client run Task Scheduler → Microsoft → Windows → Workplace Join → **Automatic-Device-Join** → **Run**, or in an elevated command prompt:
+7. Still on SRV1, open Synchronization Service → Operations. The delta import reports **2 updates**, one each for CL1 and CL2. What you see are the changed objects, not the `userCertificate` attribute.
+8. In the Entra admin center under Devices → All devices, CL1 and CL2 now read **Microsoft Entra hybrid joined**, with registered **Pending**. Rather than wait, complete the join on each client – either in Task Scheduler → Microsoft → Windows → Workplace Join → **Automatic-Device-Join** → **Run**, or from an elevated command prompt:
 
    ```cmd
    dsregcmd /join
    ```
 
-9. CL1: run `dsregcmd /status` and compare it with CL3: CL1 shows `DomainJoined : YES` as well.
-10. CL1: check the hybrid join in Event Viewer → Applications and Services Logs → Microsoft → Windows → **User Device Registration** → Admin.
-11. CL1: check the MDM enrollment in Event Viewer → Applications and Services Logs → Microsoft → Windows → **DeviceManagement-Enterprise-Diagnostics-Provider** → Admin: event `75` (auto MDM enrollment succeeded) or `76` (failed). Task Scheduler → Microsoft → Windows → EnterpriseMgmt shows the enrollment task the GPO created.
+9. On CL1, run `dsregcmd /status` and put it next to the CL3 output: CL1 additionally shows `DomainJoined : YES`.
+10. Still on CL1, find the hybrid join in Event Viewer under Applications and Services Logs → Microsoft → Windows → **User Device Registration** → Admin.
+11. Then look for the MDM enrollment in Event Viewer under Applications and Services Logs → Microsoft → Windows → **DeviceManagement-Enterprise-Diagnostics-Provider** → Admin: event `75` means auto MDM enrollment succeeded, `76` means it failed. Under Task Scheduler → Microsoft → Windows → EnterpriseMgmt you find the enrollment task the GPO created.
 
 ### Checkpoint
 
-- [ ] CL1 and CL2: `AzureAdJoined : YES` and `DomainJoined : YES`
-- [ ] CL1 and CL2 have a registration date in Entra ID (no longer **Pending**)
-- [ ] CL1 and CL2 are listed in Intune admin center → Devices → Windows
-- [ ] You found the join in the User Device Registration log and event `75` or `76` in the DeviceManagement-Enterprise-Diagnostics-Provider log
+- [ ] `AzureAdJoined : YES` and `DomainJoined : YES` on both CL1 and CL2
+- [ ] Entra ID shows a registration date for CL1 and CL2 instead of **Pending**
+- [ ] The Intune admin center lists CL1 and CL2 under Devices → Windows
+- [ ] You located the join in the User Device Registration log, and event `75` or `76` in the DeviceManagement-Enterprise-Diagnostics-Provider log
 
-**Note:** The ADMX on DC1 still uses the old name "Azure AD". **Device Credential** is only supported for co-management and Azure Virtual Desktop multi-session hosts.
+### Good to know
 
-**Note:** The MDM URL in `dsregcmd /status` can show up only after another restart. The EnterpriseMgmt task retries the enrollment every 5 minutes – a few minutes of waiting are normal.
+- **Old name, one option:** the ADMX on DC1 still says "Azure AD". **Device Credential** is supported only for co-management and Azure Virtual Desktop multi-session hosts.
+- **Patience:** the MDM URL can take one more restart to show up in `dsregcmd /status`. The EnterpriseMgmt task retries the enrollment every 5 minutes, so a short wait is normal.
+- **Class speed vs. production:** the manual sync cycle, the Automatic-Device-Join run and the restarts only speed up the classroom. In production you simply wait – the task runs at every sign-in and every hour, the sync every 30 minutes.
+- **Cloud Sync banner:** Azure AD Connect may suggest moving to Microsoft Entra Cloud Sync. You can ignore that here.
+- **Service connection point:** the wizard writes an SCP to AD, visible on DC1 in ADSI Edit → Configuration partition → Services → Device Registration Configuration. Without the SCP, a client has no idea which tenant to join.
 
-**Note:** Running the sync cycle, the Automatic-Device-Join task and the restarts by hand only speeds things up for class. In production you just wait: the task runs at every sign-in and every hour, and the sync runs every 30 minutes.
+**Background:** The GPO does nothing more than trigger the enrollment. Without hybrid join and a PRT for the user, the enrollment task fails.
 
-**Note:** Azure AD Connect may show a banner about moving to Microsoft Entra Cloud Sync. Ignore it for this lab.
-
-**Tip:** The wizard writes a service connection point (SCP) to AD. You see it on DC1 in ADSI Edit → Configuration partition → Services → Device Registration Configuration. Without the SCP the client doesn't know which tenant to join.
-
-**Why:** The GPO only triggers the enrollment. Without hybrid join and a PRT for the user, the enrollment task fails.
-
-At the end of today you have two hybrid joined clients (CL1, CL2) and one Entra joined client (CL3). If one client doesn't make it, continue – one device that went through the process is enough.
+By the end of the day you have two hybrid joined clients (CL1, CL2) and one Entra joined client (CL3). Should one client not get there, move on – a single device that went through the process is enough.

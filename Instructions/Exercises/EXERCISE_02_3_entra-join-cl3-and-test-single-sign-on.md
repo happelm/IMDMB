@@ -11,38 +11,38 @@ lab:
 
 **Estimated time:** 45 minutes
 
-**Goal:** Turn on MDM auto-enrollment, join CL3 to Microsoft Entra ID as User1 from OOBE without Autopilot, see it enroll in Intune and test single sign-on to cloud and on-premises resources.
+**Goal:** Switch on MDM auto-enrollment, join CL3 to Microsoft Entra ID as User1 straight from OOBE (no Autopilot), watch it arrive in Intune and try single sign-on to cloud and on-premises resources.
 
 > [!IMPORTANT]
-> **Online participants (Fast Lane Remote Labs) – keyboard layout:** the remote lab session translates the keyboard layout twice. If you sit at a German keyboard, choose **English (US)** when CL3 asks for the keyboard layout during OOBE – only then can you type characters like `@` and `-`. With any other layout they end up on unusual keys (not simply the US positions).
+> **Online participants (Fast Lane Remote Labs) – keyboard layout:** the remote lab session converts the keyboard layout twice. On a German keyboard, pick **English (US)** when CL3 asks for the layout during OOBE – that is the only way to type characters such as `@` and `-`. Any other layout scatters them across odd keys (not simply the US positions).
 >
-> **On a Mac, or if a character still doesn't work:** press **Shift+F10** at OOBE, type `osk` and press Enter – the on-screen keyboard opens and you click the characters you need.
+> **Working from a Mac, or a character still missing?** At OOBE, press **Shift+F10**, type `osk` and press Enter. The on-screen keyboard opens, and you click the characters you need.
 
-1. Intune admin center → Devices → Enrollment → Windows → **Automatic Enrollment**: set the **MDM user scope** to **All**. Leave the MAM user scope at **None** and don't change the MDM URLs. You find the same setting in the Entra admin center → Entra ID → Mobility (MDM and MAM) → Microsoft Intune.
-2. On the vLab host, open **Hyper-V Manager** and connect to CL3. CL3 starts at OOBE. Name the device `CL3`, choose **Set up for work or school** and sign in with `User1@<your domain>`. Answer the questions regarding privacy settings at your own discretion.
+1. In the Intune admin center, go to Devices → Enrollment → Windows → **Automatic Enrollment** and set the **MDM user scope** to **All**. The MAM user scope stays at **None**, and the MDM URLs stay as they are. The same setting is also reachable in the Entra admin center → Entra ID → Mobility (MDM and MAM) → Microsoft Intune.
+2. On the vLab host, connect to CL3 from **Hyper-V Manager**. CL3 boots into OOBE: call the device `CL3`, pick **Set up for work or school** and sign in as `User1@<your domain>`. The privacy questions are up to you.
 
-   > ⌨ **Online participants – keyboard layout question:** choose **English (US)**, even if you sit at a German keyboard. If `@` or `-` still don't work: **Shift+F10** → `osk` → Enter opens the on-screen keyboard.
+   > ⌨ **Online participants – keyboard layout question:** pick **English (US)**, even on a German keyboard. Still no `@` or `-`? **Shift+F10** → `osk` → Enter brings up the on-screen keyboard.
 
-3. Register MFA for User1. **Close the enhanced session dialog before Windows Hello starts** – Hello setup only works in the basic console. Set up a 6-digit PIN.
-4. Entra admin center → Devices → All devices: CL3 is **Microsoft Entra joined**, MDM **Microsoft Intune**, owner User1, and member of `All Windows 11 Devices`. Intune admin center → Devices → Windows: CL3 shows up a few minutes later.
-5. CL3: Start → type `MDM` → **Access work or school** → your account → **Info**: check the management server address (`manage.microsoft.com`), select **Sync**, then **Create report** and open the exported report.
-6. CL3: run `dsregcmd /status` in a command prompt.
-7. Test single sign-on: sign out, connect with **enhanced session** and sign in as User1 with the **password**.
-   - File Explorer: open `\\dc1\LabFiles` – it opens without a prompt.
-   - Command prompt: run `klist` – you see tickets for `krbtgt` and `cifs`.
-   - Microsoft Edge: sign in with the work account, then open `https://outlook.office.com` – no prompt.
+3. Complete the MFA registration for User1. **Close the enhanced session dialog before Windows Hello starts**, because Hello setup works only in the basic console. Choose a 6-digit PIN.
+4. In the Entra admin center under Devices → All devices, check CL3: **Microsoft Entra joined**, MDM **Microsoft Intune**, owner User1, member of `All Windows 11 Devices`. A few minutes later CL3 also appears in the Intune admin center under Devices → Windows.
+5. On CL3, type `MDM` in Start and open **Access work or school** → your account → **Info**. Confirm the management server address (`manage.microsoft.com`), select **Sync**, then **Create report** and open the exported report.
+6. Still on CL3, open a command prompt and run `dsregcmd /status`.
+7. Now test single sign-on: sign out, reconnect with **enhanced session** and sign in as User1 with the **password**.
+   - In File Explorer, `\\dc1\LabFiles` opens with no prompt.
+   - In a command prompt, `klist` lists tickets for `krbtgt` and `cifs`.
+   - In Microsoft Edge, sign in with the work account and open `https://outlook.office.com` – again no prompt.
 
 ### Checkpoint
 
-- [ ] MDM user scope is **All**
-- [ ] CL3: `AzureAdJoined : YES` and `AzureAdPrt : YES`
-- [ ] CL3 is listed in Intune with User1 as primary user
-- [ ] `\\dc1\LabFiles` and Outlook on the web open without a prompt
+- [ ] The **MDM user scope** reads **All**
+- [ ] `dsregcmd /status` on CL3 shows `AzureAdJoined : YES` and `AzureAdPrt : YES`
+- [ ] Intune lists CL3 with User1 as primary user
+- [ ] Neither `\\dc1\LabFiles` nor Outlook on the web asks for credentials
 
-**Note:** **Disable MDM enrollment when adding work or school account** stays **No** in the lab. In production, **Yes** keeps private devices out of Intune when a user adds a work account.
+### Good to know
 
-**Note:** Without a license that includes Intune and Entra ID P1, auto-enrollment doesn't run – even with the MDM user scope set. If MDM and MAM user scope both include a user, MAM wins on registered devices.
+- **Work account in Settings:** **Disable MDM enrollment when adding work or school account** stays at **No** for the lab. In production, **Yes** stops private devices from landing in Intune just because a user added a work account.
+- **Licensing and scope:** auto-enrollment doesn't run without a license that contains Intune and Entra ID P1, MDM user scope or not. When a user is in both the MDM and the MAM user scope, MAM wins on registered devices.
+- **Hello PIN and file shares:** the trainer demonstrates that `\\dc1` won't open after signing in with the Hello PIN. The PIN depends on Cloud Kerberos trust, which this course doesn't cover.
 
-**Note:** The trainer shows that `\\dc1` doesn't open after a sign-in with the Hello PIN – the PIN needs Cloud Kerberos trust, which is out of scope for this course.
-
-**Why:** An Entra joined device gets a Primary Refresh Token (PRT) at sign-in. With the PRT the device gets single sign-on to cloud apps, and with line of sight to a DC it also gets Kerberos tickets for on-premises resources.
+**Background:** At sign-in, an Entra joined device receives a Primary Refresh Token (PRT). The PRT provides single sign-on to cloud apps – and, with line of sight to a DC, Kerberos tickets for on-premises resources as well.
