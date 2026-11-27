@@ -11,12 +11,12 @@ lab:
 
 **Estimated time:** 30 minutes, plus 20 minutes for the optional test on your own iPhone
 
-**Goal:** Protect company data inside the Microsoft apps with an app protection policy – on enrolled and on unenrolled devices.
+**Goal:** Use an app protection policy to keep company data safe inside the Microsoft apps – whether the device is enrolled or not.
 
 ## Create the policy
 
-1. Intune admin center → Apps → iOS/iPadOS → Protection → Create policy → **iOS/iPadOS**: policy `iOS App Protection for MS Core Apps`. Apps: **Core Microsoft apps** (open the list to see which apps are included).
-2. Data protection:
+1. In the Intune admin center, go to Apps → iOS/iPadOS → Protection → Create policy → **iOS/iPadOS** and create the policy `iOS App Protection for MS Core Apps`. Under Apps, choose **Core Microsoft apps** and open the list to see which apps it contains.
+2. Under Data protection, set:
 
    | Setting | Value |
    |---|---|
@@ -28,9 +28,9 @@ lab:
    | Encrypt org data | Require |
    | Org data notifications | Block org data |
 
-3. Access requirements: **PIN for access** = Require, **App PIN when device PIN is set** = Not required.
-4. Conditional launch: keep the defaults – max PIN attempts **5** → Reset PIN, offline grace period **1440** minutes → Block access, **90** days → Wipe data, jailbroken devices → Block access.
-5. Create the policy without assignment. Look at the other data protection settings with the trainer – printing, third-party keyboards, web content transfer to Microsoft Edge.
+3. Under Access requirements, set **PIN for access** to Require and **App PIN when device PIN is set** to Not required.
+4. Under Conditional launch, keep the defaults: max PIN attempts **5** → Reset PIN, offline grace period **1440** minutes → Block access, **90** days → Wipe data, jailbroken devices → Block access.
+5. Create the policy with no assignment. Go through the remaining data protection settings with the trainer – printing, third-party keyboards, web content transfer to Microsoft Edge.
 
 ### Checkpoint
 
@@ -38,24 +38,24 @@ lab:
 
 ## Optional: test on your own iPhone
 
-Only if you want to – your iPhone isn't enrolled, only the work account in Outlook is protected. You remove it at the end.
+Entirely up to you – your iPhone stays unenrolled, only the work account in Outlook is protected, and you remove it at the end.
 
 6. Assign `iOS App Protection for MS Core Apps` to `Cloud Users`.
-7. Entra admin center → Conditional Access → `CA-001 Office 365 Only for Intune Enrolled Devices` → Conditions → Device platforms: include **Any device**, exclude **iOS**. Then create `CA-002 Office 365 App Protection for iOS`: users `Cloud Users`, target resource **Office 365**, condition device platforms **iOS**, grant **Require app protection policy**, state **On**.
-8. Your iPhone: install Microsoft Outlook and Microsoft Authenticator from the App Store. Add the account User2 in Outlook. Outlook asks you to restart it and then for an app PIN.
-9. Copy text from a mail and paste it into the Notes app: it shows *Your organization's data cannot be pasted here.*
-10. Remove the account from Outlook. Uninstall Outlook if you don't need it.
+7. In the Entra admin center, open Conditional Access → `CA-001 Office 365 Only for Intune Enrolled Devices` → Conditions → Device platforms, include **Any device** and exclude **iOS**. Then create `CA-002 Office 365 App Protection for iOS` with users `Cloud Users`, target resource **Office 365**, condition device platforms **iOS**, grant **Require app protection policy** and state **On**.
+8. On your iPhone, install Microsoft Outlook and Microsoft Authenticator from the App Store and add the account User2 in Outlook. Outlook asks to be restarted and then asks for an app PIN.
+9. Copy some text from a mail and paste it into the Notes app. You get *Your organization's data cannot be pasted here.*
+10. Remove the account from Outlook, and uninstall Outlook if you have no use for it.
 
 ### Checkpoint (optional part)
 
-- [ ] Outlook asks for an app PIN for User2
-- [ ] Paste into Notes is blocked
-- [ ] The account is removed from your iPhone again
+- [ ] For User2, Outlook asks for an app PIN
+- [ ] Pasting into Notes is blocked
+- [ ] The account is gone from your iPhone again
 
-**Note:** **App PIN when device PIN is set = Not required** skips the app PIN only on enrolled devices with the Company Portal and the `IntuneMAMUPN` app configuration. On your unenrolled iPhone the app PIN is always asked.
+### Good to know
 
-**Note:** Apps from the same publisher share one app PIN – after Outlook, Teams doesn't ask again.
+- **When the app PIN is skipped:** **App PIN when device PIN is set = Not required** skips it only on enrolled devices with the Company Portal and the `IntuneMAMUPN` app configuration. Your unenrolled iPhone always asks for the app PIN.
+- **Shared PIN:** apps from the same publisher share one app PIN – once Outlook has it, Teams doesn't ask again.
+- **Where it fits:** app protection needs no enrollment. That makes it the only protection on BYOD devices without MDM – and the second layer on enrolled devices for a private account inside a managed app (trainer recommendation: always use it on iOS).
 
-**Note:** App protection needs no enrollment, so it is the only protection on BYOD devices without MDM – and the second layer on enrolled devices for a private account inside a managed app (trainer recommendation: use it on iOS always).
-
-**Why:** Managed open-in on enrolled devices separates managed from unmanaged apps. App protection separates work from private accounts inside the same app.
+**Background:** On enrolled devices, managed open-in separates managed from unmanaged apps. App protection separates work from private accounts within the same app.

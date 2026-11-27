@@ -11,12 +11,12 @@ lab:
 
 **Estimated time:** 30 minutes
 
-**Goal:** Build a device restrictions profile, a declarative software update policy and a compliance policy for iOS/iPadOS – without a device, so nothing is assigned.
+**Goal:** Prepare a device restrictions profile, a declarative software update policy and a compliance policy for iOS/iPadOS. There is no device yet, so nothing gets assigned.
 
 ## Device restrictions
 
-1. Intune admin center → Devices → Configuration → Create → New policy → **iOS/iPadOS** → Templates → **Device restrictions**: profile `iOS CO Device Restrictions`. Look at the blocks: settings for **all enrollment types**, for **device enrollment and automated device enrollment**, and for **automated device enrollment (supervised)** only.
-2. App Store, Doc Viewing, Gaming:
+1. In the Intune admin center, go to Devices → Configuration → Create → New policy → **iOS/iPadOS** → Templates → **Device restrictions** and create the profile `iOS CO Device Restrictions`. Notice how the settings are grouped: for **all enrollment types**, for **device enrollment and automated device enrollment**, and for **automated device enrollment (supervised)** only.
+2. Under App Store, Doc Viewing, Gaming, set:
 
    | Setting | Value |
    |---|---|
@@ -24,11 +24,11 @@ lab:
    | Allow unmanaged apps to read from managed contacts accounts | Yes |
    | Allow copy/paste to be affected by managed open-in | Yes |
 
-   Create the profile without assignment.
+   Create the profile with no assignment.
 
 ## Software updates with declarative device management
 
-3. Configuration → Create → New policy → **iOS/iPadOS** → **Settings catalog**: profile `iOS CO Update Settings (SC)`. Add settings → **Declarative Device Management (DDM)** → **Software Update Settings**:
+3. Under Configuration → Create → New policy → **iOS/iPadOS** → **Settings catalog**, create the profile `iOS CO Update Settings (SC)`. Choose Add settings → **Declarative Device Management (DDM)** → **Software Update Settings** and set:
 
    | Setting | Value |
    |---|---|
@@ -36,11 +36,11 @@ lab:
    | Beta → Program enrollment | Always Off |
    | Automatic actions → Download, Install OS updates, Install security update | Always On |
 
-   Create it without assignment.
+   Create it with no assignment.
 
 ## Compliance
 
-4. Devices → Compliance → Create policy → **iOS/iPadOS**: policy `iOS Basic Compliance`:
+4. Under Devices → Compliance → Create policy → **iOS/iPadOS**, create the policy `iOS Basic Compliance`:
 
    | Setting | Value |
    |---|---|
@@ -50,19 +50,18 @@ lab:
    | System Security → Minimum password length | 4 |
    | Actions for noncompliance → Mark device noncompliant | Immediately |
 
-   Look at **Restricted apps** and **Minimum OS version**. Create it without assignment.
+   Have a look at **Restricted apps** and **Minimum OS version**, then create it with no assignment.
 
 ### Checkpoint
 
-- [ ] `iOS CO Device Restrictions`, `iOS CO Update Settings (SC)` and `iOS Basic Compliance` exist
-- [ ] You can name one setting that needs a supervised (ADE) device
+- [ ] `iOS CO Device Restrictions`, `iOS CO Update Settings (SC)` and `iOS Basic Compliance` all exist
+- [ ] You can point to one setting that requires a supervised (ADE) device
 
-**Note:** The device restrictions template is no longer updated – Microsoft recommends the settings catalog for new policies. The lab uses the template because it shows which enrollment type a setting needs.
+### Good to know
 
-**Note:** The DDM **Software Update Settings** need iOS/iPadOS 18 or later. **Deferrals**, **Automatic actions** and **Beta program enrollment** work only on supervised devices, so they affect only devices from automated device enrollment. Enforcing a target version with a deadline is a separate declaration and needs iOS/iPadOS 17 or later.
+- **Template vs. settings catalog:** the device restrictions template no longer receives updates, and Microsoft recommends the settings catalog for new policies. The lab still uses the template because it shows the enrollment type each setting requires.
+- **DDM requirements:** the DDM **Software Update Settings** require iOS/iPadOS 18 or later. **Deferrals**, **Automatic actions** and **Beta program enrollment** apply to supervised devices only, which means devices from automated device enrollment. Enforcing a target version with a deadline is a separate declaration and requires iOS/iPadOS 17 or later.
+- **Deferral is not a deadline:** a deferral hides an update for the given number of days without installing it – the opposite of the Windows deadline from Day 3.
+- **iPads count too:** an iOS device group has to include iPads as well, because they report iPadOS (trainer).
 
-**Note:** A deferral hides an update for that many days, it doesn't install it – unlike the Windows deadline from Day 3.
-
-**Note:** A device group for iOS must also include iPads – they report iPadOS (trainer).
-
-**Why:** Configuration enforces, compliance checks. On iOS, many restrictions depend on the enrollment type, so plan the enrollment before the policies.
+**Background:** Configuration enforces, compliance verifies. Since many iOS restrictions depend on the enrollment type, plan the enrollment before the policies.
