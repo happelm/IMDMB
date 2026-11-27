@@ -23,7 +23,7 @@ lab:
    | Name | `AE COBO` |
    | Token type | Corporate-owned, fully managed (default) |
    | Apply device name template | Yes |
-   | Device name template | `{{DEVICETYPE}}-{{SERIALLAST4DIGITS}}` |
+   | Device name template | `{% raw %}{{DEVICETYPE}}-{{SERIALLAST4DIGITS}}{% endraw %}` |
    | Device group | `All Android COBO Devices` |
 
 3. In the profile, open **Token** to see the token and the QR code. Leave this page open.
