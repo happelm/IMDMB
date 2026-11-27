@@ -11,47 +11,46 @@ lab:
 
 **Estimated time:** 45 minutes
 
-**Goal:** Restrict the work profile, push the Fastlane Training PKI root certificate, deploy Edge and LinkedIn, and look at the device from the admin side.
+**Goal:** Restrict the work profile, deliver the Fastlane Training PKI root certificate, roll out Edge and LinkedIn, and examine the device from the admin's point of view.
 
 ## Device restrictions
 
-1. Intune admin center → Devices → Android → Configuration → Create → Android Enterprise → Templates → **Device restrictions** in the section **Personally owned work profile** (not the fully managed, dedicated and corporate-owned section): profile `AE BY Device Restrictions`:
+1. In the Intune admin center, go to Devices → Android → Configuration → Create → Android Enterprise → Templates and pick **Device restrictions** from the section **Personally owned work profile** (not from the fully managed, dedicated and corporate-owned section). Create the profile `AE BY Device Restrictions`:
 
    | Setting | Value |
    |---|---|
    | Work profile settings → Work profile notifications while device locked | Block |
    | Prevent app installations from unknown sources in the personal profile | Block |
 
-   Assign it to `All Android Devices`. After saving, open the profile again and check that the group is still assigned (see the note).
+   Assign it to `All Android Devices`. Once saved, reopen the profile and confirm the group is still assigned (see Good to know).
 
 ## Trusted root certificate
 
-2. CL1 or CL2 (not CL3 or CL4): run `certlm.msc` → Trusted Root Certification Authorities → Certificates → double-click **Fastlane Training PKI** → Details → **Copy to File**. Keep the format **DER encoded binary X.509 (.CER)** and save it on the desktop as `FastlanePKI`.
-3. Copy the file with Ctrl+C. Intune admin center → Configuration → Create → Android Enterprise → Templates → **Trusted certificate** (personally owned work profile): profile `AE BY Fastlane PKI Root Certificate`. In the upload dialog go to **Downloads**, paste the file with Ctrl+V and open it.
-4. Assign it to `All Android Devices` and check the group again after saving. On the phone, a notification says that a certificate authority was installed.
+2. On CL1 or CL2 (not CL3 or CL4), run `certlm.msc`, go to Trusted Root Certification Authorities → Certificates, double-click **Fastlane Training PKI** and choose Details → **Copy to File**. Keep **DER encoded binary X.509 (.CER)** as format and save it to the desktop as `FastlanePKI`.
+3. Copy the file with Ctrl+C. In the Intune admin center, go to Configuration → Create → Android Enterprise → Templates → **Trusted certificate** (personally owned work profile) and create the profile `AE BY Fastlane PKI Root Certificate`. In the upload dialog, open **Downloads**, paste the file with Ctrl+V and open it.
+4. Assign the profile to `All Android Devices` and check the group once more after saving. The phone then shows a notification that a certificate authority was installed.
 
 ## Apps
 
-5. Apps → Android → Create → **Managed Google Play app**: select **Microsoft Edge** and **LinkedIn** (one Sync covers both). Assign **Microsoft Edge** as **Required** and **LinkedIn** as **Available for enrolled devices** to `Cloud Users`.
-6. Android test device: Edge shows up in the work profile with single sign-on. LinkedIn is in the Play Store of the work profile.
+5. Under Apps → Android → Create → **Managed Google Play app**, pick **Microsoft Edge** and **LinkedIn** (a single Sync takes care of both). Assign **Microsoft Edge** as **Required** and **LinkedIn** as **Available for enrolled devices** to `Cloud Users`.
+6. On the Android test device, Edge appears in the work profile with single sign-on, and LinkedIn is offered in the work profile's Play Store.
 
 ## Admin view
 
-7. Intune admin center → Devices → Android → your device. Look at the device name, ownership, the OS entry and the discovered apps. Go through the device actions: which ones are greyed out on a personally owned work profile device?
+7. In the Intune admin center, open Devices → Android → your device. Check the device name, ownership, the OS entry and the discovered apps, then work through the device actions: which are greyed out on a personally owned work profile device?
 
 ### Checkpoint
 
-- [ ] `AE BY Device Restrictions` and `AE BY Fastlane PKI Root Certificate` show **Succeeded** for your device
-- [ ] The phone shows the notification about the installed certificate authority
-- [ ] Edge is installed in the work profile, LinkedIn can be installed from the work profile's Play Store
-- [ ] You can name the device actions that are missing for a personal device
+- [ ] Your device reports **Succeeded** for `AE BY Device Restrictions` and `AE BY Fastlane PKI Root Certificate`
+- [ ] The notification about the installed certificate authority appears on the phone
+- [ ] Edge is installed in the work profile, and LinkedIn can be installed from the work profile's Play Store
+- [ ] You can list the device actions a personal device doesn't offer
 
-**Note:** Known portal behavior on new Android configuration profiles: the group assignment sometimes isn't saved. Open the profile again and add the group, or create the profile without a group and assign it afterwards. (Trainer observation, not documented on Learn.)
+### Good to know
 
-**Note:** Copy and paste between the work and the personal profile is already blocked by default.
+- **Lost group assignment:** the portal sometimes fails to save the group assignment on new Android configuration profiles. Reopen the profile and add the group, or create it without a group and assign it later. (Trainer observation, not documented on Learn.)
+- **Copy and paste:** between the work and the personal profile, it is blocked by default already.
+- **Retire instead of wipe:** **Wipe** is greyed out on a personal device. **Retire** removes only the work profile with its apps and data. IT never sees the serial number or the personal apps.
+- **Reset passcode:** **Reset passcode** works only if a device configuration profile requires the passcode. Here, only the compliance policy requires the PIN, so a reset would fail.
 
-**Note:** On a personal device, **Wipe** is greyed out. **Retire** removes only the work profile with its apps and data. Serial number and personal apps stay hidden from IT.
-
-**Note:** **Reset passcode** works only when the passcode requirement comes from a device configuration profile. In this course the PIN is required only by the compliance policy, so the reset would fail.
-
-**Why:** The work profile is IT's part of the phone. You control what happens inside it and how it talks to the personal side, not the personal profile itself.
+**Background:** The work profile is the part of the phone that belongs to IT. You decide what happens inside it and how it interacts with the personal side – the personal profile itself stays out of reach.

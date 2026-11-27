@@ -11,11 +11,11 @@ lab:
 
 **Estimated time:** 20 minutes
 
-**Goal:** Connect your tenant to Managed Google Play with the Google account you created before the course – the base for every Android Enterprise enrollment and every app from Google Play.
+**Goal:** Link your tenant to Managed Google Play with the Google account you set up before the course. Every Android Enterprise enrollment and every Google Play app builds on this link.
 
-1. Intune admin center → Devices → Enrollment → **Android** tab → Prerequisites → **Managed Google Play**: select **I agree** (Microsoft may share data with Google), then **Launch Google to connect now**.
-2. Enter your @gmail.com address. Google warns that this is a personal email address – select **Sign up for Android only** (link at the bottom of the page) and sign in. Google may ask for a phone number.
-3. Fill in the sign-up:
+1. In the Intune admin center, go to Devices → Enrollment, open the **Android** tab and select Prerequisites → **Managed Google Play**. Select **I agree** (Microsoft may share data with Google) and then **Launch Google to connect now**.
+2. Enter your @gmail.com address. When Google warns that this is a personal email address, select **Sign up for Android only** (the link at the bottom of the page) and sign in. Google may want a phone number.
+3. Complete the sign-up form:
 
    | Setting | Value |
    |---|---|
@@ -24,17 +24,17 @@ lab:
    | Data protection officer, EU representative | optional, leave empty |
 
    Accept the Managed Google Play agreement and select **Complete registration**.
-4. Back in the Intune admin center: the redirect often fails the first time. Refresh the page. If the status isn't green yet, run steps 1–3 again – the second run is short because you are already signed in.
+4. Return to the Intune admin center. The redirect often fails on the first attempt, so refresh the page. If the status still isn't green, go through steps 1–3 once more – the second pass is quick, since you are already signed in.
 
 ### Checkpoint
 
-- [ ] Managed Google Play shows a green status in the Intune admin center
-- [ ] Apps → Android lists the default apps Intune adds after the binding, for example Microsoft Intune, Intune Company Portal, Managed Home Screen and Microsoft Authenticator
+- [ ] The Intune admin center shows Managed Google Play with a green status
+- [ ] Apps → Android contains the default apps Intune adds after the binding, such as Microsoft Intune, Intune Company Portal, Managed Home Screen and Microsoft Authenticator
 
-**Note:** Microsoft recommends binding with a Microsoft Entra account instead of a Gmail account. In lab hoster tenants that path fails at the last step, so in this course you use a Gmail account. Existing Gmail bindings stay supported.
+### Good to know
 
-**Note:** To reuse a Google account for a new tenant, delete the old organization first: sign in at `play.google.com/work` → Admin settings → delete the organization.
+- **Gmail vs. Entra account:** Microsoft recommends binding with a Microsoft Entra account rather than a Gmail account. In lab hoster tenants that route breaks at the final step, which is why the course uses a Gmail account. Existing Gmail bindings remain supported.
+- **Reusing a Google account:** for a new tenant, first delete the old organization – sign in at `play.google.com/work` → Admin settings → delete the organization.
+- **Tenant-wide:** the binding belongs to the tenant. Disconnect it later and every Android Enterprise device loses management.
 
-**Note:** The binding belongs to the tenant. If you disconnect it later, every Android Enterprise device loses its management.
-
-**Why:** Intune manages Android Enterprise devices through Google's APIs. Without this connection there is no work profile, no corporate-owned enrollment and no Managed Google Play app.
+**Background:** Intune manages Android Enterprise devices through Google's APIs. No connection means no work profile, no corporate-owned enrollment and no Managed Google Play apps.

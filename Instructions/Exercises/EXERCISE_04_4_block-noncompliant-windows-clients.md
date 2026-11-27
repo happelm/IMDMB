@@ -11,16 +11,16 @@ lab:
 
 **Estimated time:** 30 minutes
 
-**Goal:** Treat devices without a compliance policy as noncompliant, build one Windows compliance policy and watch `CA-001` block a Windows client.
+**Goal:** Count devices without a compliance policy as noncompliant, create one Windows compliance policy and see `CA-001` block a Windows client.
 
-1. Intune admin center → Devices → Compliance → **Compliance policy settings**:
+1. In the Intune admin center, go to Devices → Compliance → **Compliance policy settings** and set:
 
    | Setting | Value |
    |---|---|
    | Mark devices with no compliance policy assigned as | Not compliant |
    | Compliance status validity period (days) | 7 |
 
-2. Devices → Compliance → Create policy → **Windows 10 and later**: policy `Win Basic Compliance`:
+2. Under Devices → Compliance → Create policy, choose **Windows 10 and later** and create the policy `Win Basic Compliance`:
 
    | Setting | Value |
    |---|---|
@@ -33,22 +33,21 @@ lab:
    | Device Security → Real-time protection | Require |
    | Actions for noncompliance → Mark device noncompliant | Immediately |
 
-   Leave the System Security password settings empty. Assign the policy to `Cloud Users`.
-3. Wait for the evaluation. CL1 and CL2 have no BitLocker and become **Not compliant**, CL3 and CL4 become **Compliant**.
-4. CL3: open `office.com` and Outlook – both work. CL1: the same apps are blocked by `CA-001`. Select **Check compliance**: Software Center (co-managed) or the Company Portal shows that BitLocker isn't enabled.
+   The password settings under System Security stay empty. Assign the policy to `Cloud Users`.
+3. Give the evaluation time. Without BitLocker, CL1 and CL2 end up **Not compliant**; CL3 and CL4 end up **Compliant**.
+4. On CL3, open `office.com` and Outlook – both work. On CL1, `CA-001` blocks the same apps. Select **Check compliance**: Software Center (co-managed) or the Company Portal reports that BitLocker isn't enabled.
 
 ### Checkpoint
 
-- [ ] CL1 and CL2 noncompliant with the reason BitLocker
-- [ ] CL3 and CL4 compliant, Office opens on CL3
-- [ ] Office is blocked on CL1
+- [ ] CL1 and CL2 are noncompliant, with BitLocker as the reason
+- [ ] CL3 and CL4 are compliant, and Office opens on CL3
+- [ ] On CL1, Office is blocked
 
-**Note:** Keep settings with a 0-day grace period apart from settings that need time. **Security intelligence up-to-date** in a policy that marks devices noncompliant immediately blocks users after every missed signature update – put it in a second policy with a grace period and notifications.
+### Good to know
 
-**Note:** The password settings under System Security apply only to local accounts. Entra ID accounts get their password rules from Entra ID, Active Directory accounts from AD.
+- **Separate the urgent from the slow:** don't mix 0-day settings with settings that need time. **Security intelligence up-to-date** in a policy that marks devices noncompliant immediately locks users out after every missed signature update – give it a second policy with a grace period and notifications.
+- **Local accounts only:** the password settings under System Security cover local accounts only. Entra ID accounts take their password rules from Entra ID, Active Directory accounts from AD.
+- **Static OS version:** **Minimum OS version** doesn't move by itself – raise it after every update cycle.
+- **User or device groups:** this course assigns compliance policies to user groups. Shared devices without a primary user need device groups.
 
-**Note:** **Minimum OS version** is static. You have to raise it yourself after every update cycle.
-
-**Note:** Compliance policies go to user groups in this course. Use device groups for shared devices without a primary user.
-
-**Why:** **Mark devices with no compliance policy assigned as Compliant** (the default) lets every device without a policy through Conditional Access. **Not compliant** closes that gap.
+**Background:** The default, **Mark devices with no compliance policy assigned as Compliant**, waves every device without a policy through Conditional Access. **Not compliant** closes that gap.
