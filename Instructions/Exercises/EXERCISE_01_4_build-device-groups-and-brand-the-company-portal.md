@@ -11,9 +11,9 @@ lab:
 
 **Estimated time:** 30 minutes
 
-**Goal:** Build the dynamic device groups the later labs assign to and brand the Company Portal.
+**Goal:** Create the dynamic device groups that later exercises assign to, and give the Company Portal your branding.
 
-Use English for object names and fill in a description for every object you create.
+Name every object in English and give it a description.
 
 1. Entra admin center → Groups → New group: security group `All Windows 11 Devices`, membership type **Dynamic Device**, with this rule:
 
@@ -44,13 +44,12 @@ Use English for object names and fill in a description for every object you crea
 
 ### Checkpoint
 
-- [ ] `All Windows 11 Devices` and `All Android Devices` exist with a dynamic rule
-- [ ] Company Portal customization saved with Remove and Reset hidden
+- [ ] Both dynamic groups, `All Windows 11 Devices` and `All Android Devices`, exist
+- [ ] The **Default** customization is saved and hides Remove and Reset
 
-**Note:** Dynamic groups are not real time – a new device can take minutes to show up. For time-critical assignments use **All devices** with a filter.
+### Good to know
 
-**Note:** `10.0.2` is deliberately broad: it catches every Windows 11 build. Windows Server reports `deviceOSType` as "Windows Server", so the `-eq "Windows"` part keeps servers out.
-
-**Note:** Hide Remove and Reset only works in the **Default** customization policy. Additional customization policies (up to 25) can only target user groups.
-
-**Why hide the buttons:** A user who sees a Reset button will press it.
+- **Membership takes time:** dynamic groups are evaluated with a delay, so a new device can take minutes to appear. When timing matters, assign to **All devices** with a filter.
+- **Why `10.0.2`:** the prefix matches every Windows 11 build on purpose. Servers report `deviceOSType` as "Windows Server", so `-eq "Windows"` keeps them out.
+- **Default policy only:** hiding Remove and Reset works only in **Default**. Further customization policies (up to 25) can target user groups only.
+- **Why hide the buttons at all:** a Reset button that users can see will get pressed.

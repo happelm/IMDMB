@@ -11,9 +11,9 @@ lab:
 
 **Estimated time:** 30 minutes
 
-**Goal:** Launch your own Microsoft 365 E5 lab tenant, sign in as Global Administrator with MFA and free up licenses for your lab users.
+**Goal:** Start a Microsoft 365 E5 tenant of your own, protect the admin account with MFA and make room for the licenses your lab users need.
 
-Do every step on your lab host, never on your own notebook: your corporate browser is often signed in to your production tenant.
+Work on the lab host only. The browser on your own notebook is usually signed in to your company tenant – one wrong tab and you change production.
 
 > [!IMPORTANT]
 > **Online participants (Fast Lane Remote Labs) – copy and paste:** copy with **Ctrl+Shift+Alt+C** and paste with **Ctrl+Shift+Alt+V**. The normal Ctrl+C / Ctrl+V don't work between your computer and the remote lab.
@@ -29,12 +29,12 @@ Do every step on your lab host, never on your own notebook: your corporate brows
 
 ### Checkpoint
 
-- [ ] Admin sign-in with MFA works
-- [ ] At least two Microsoft 365 E5 licenses are available
-- [ ] Entra admin center and Intune admin center open with your admin account
+- [ ] You can sign in as MOD Administrator with MFA
+- [ ] Two or more Microsoft 365 E5 licenses are unassigned
+- [ ] Both admin centers – Entra and Intune – load with that account
 
-**Note:** The tenant expires two weeks after you launch it and is then deleted. Don't store anything in it that you want to keep.
+### Good to know
 
-**Note:** If the MFA push doesn't arrive, close the browser and sign in again.
-
-**Note for online students:** The vLab can't take files from your notebook. Copy links and text into the session (Ctrl+Shift+Alt+C / Ctrl+Shift+Alt+V), not files.
+- **Two weeks:** the tenant runs for two weeks from launch and is deleted afterwards. Keep nothing in it that you still need.
+- **No MFA push?** Close the browser completely and sign in once more.
+- **Online participants:** files from your notebook don't reach the vLab. Bring links and text across with Ctrl+Shift+Alt+C and Ctrl+Shift+Alt+V.

@@ -11,9 +11,9 @@ lab:
 
 **Estimated time:** 30 minutes
 
-**Goal:** Add the third-level domain the trainer assigned to you (for example `i44.mslab.live`) to your tenant, verify it and create all DNS records Microsoft 365 and Intune ask for.
+**Goal:** Bring the third-level domain from the trainer (for example `i44.mslab.live`) into your tenant, prove that you own it and publish every DNS record Microsoft 365 and Intune need.
 
-**Why:** Without these records there is no mailbox and no device registration with the custom domain, and the UPNs of your synced users in Exercise 1.3 need a verified domain.
+**Background:** The synced users in Exercise 1.3 need a verified domain for their UPNs. Mail and device registration under your own domain depend on these records too.
 
 1. Entra admin center → Entra ID → Domain names → **Add custom domain**: add your domain and note the TXT value.
 2. On your lab host, open the ClouDNS panel `https://panel.cloudns.com` – it only accepts connections from the public IPs of the lab hosts. The trainer gives you the sign-in.
@@ -31,13 +31,13 @@ lab:
 
 ### Checkpoint
 
-- [ ] Your domain shows **Verified** in the Entra admin center
-- [ ] Your domain shows **Healthy** in the Microsoft 365 admin center
+- [ ] The Entra admin center lists your domain as **Verified**
+- [ ] The Microsoft 365 admin center lists it as **Healthy**
 
-**Note:** You see all zones in the ClouDNS panel. Change only your own.
+### Good to know
 
-**Note:** Leave **Host** empty for MX and TXT records: the panel appends the zone name itself. Typing `i44` as host gives `i44.i44.mslab.live`. The enrollment target has `-s` in it (`enterpriseenrollment-s`), the host name doesn't.
-
-**Note:** CNAME auto-discovery is only used for MDM-only enrollment, where the user types an email address and Windows has to find the enrollment server. Microsoft is ending support for it for Windows MDM-only enrollment. Entra join with automatic enrollment doesn't need the record.
-
-**Note:** DNS changes can take a few minutes. If verification fails, wait and verify again – don't delete and re-add the domain.
+- **Shared panel:** every participant's zone is visible in ClouDNS – edit yours only.
+- **Host field:** leave it empty for MX and TXT records, ClouDNS adds the zone name on its own. Entering `i44` creates `i44.i44.mslab.live`.
+- **The `-s`:** it belongs to the target (`enterpriseenrollment-s`), not to the host name.
+- **CNAME auto-discovery:** only MDM-only enrollment uses it – the user enters an email address and Windows looks up the enrollment server. Microsoft is ending this lookup for Windows MDM-only enrollment. Entra join with automatic enrollment works without the record.
+- **Verification fails:** DNS needs a few minutes. Wait and select **Verify** again instead of removing and re-adding the domain.

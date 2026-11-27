@@ -11,7 +11,7 @@ lab:
 
 **Estimated time:** 45 minutes
 
-**Goal:** Synchronize `OU=Cloud` with Microsoft Entra Connect Sync on SRV1 using password hash synchronization, and license User1 and User2.
+**Goal:** Use Microsoft Entra Connect Sync on SRV1 to bring the users of `OU=Cloud` into Entra ID with password hash synchronization, then give User1 and User2 a license.
 
 1. DC1: Active Directory Domains and Trusts → right-click the top node **Active Directory Domains and Trusts** (not the domain) → Properties → add your custom domain from Exercise 1.2 as UPN suffix.
 2. DC1: Active Directory Users and Computers → `OU=Cloud`: change the UPN suffix of User1 and User2 to your custom domain.
@@ -27,27 +27,25 @@ lab:
 
 ### Checkpoint
 
-- [ ] User1 and User2 are listed in Entra ID with **On-premises sync enabled** = Yes and the UPN of your custom domain
-- [ ] The group `Cloud Users` is synced with User1 and User2 as members
-- [ ] Both users have a Microsoft 365 E5 license
+- [ ] Entra ID lists User1 and User2 with **On-premises sync enabled** = Yes and a UPN in your custom domain
+- [ ] `Cloud Users` arrived as a synced group that contains User1 and User2
+- [ ] User1 and User2 each hold a Microsoft 365 E5 license
 
-**Note:** Synced users get the usage location United States automatically – that is fine for the lab.
+### Good to know
 
-**Note:** The wizard shows a TPM warning on SRV1 – that is expected. If password writeback fails at the end, go **Previous** and **Next** once. The Health agent warning clears after **Exit**.
+- **Usage location:** synced users get United States automatically, which is fine for the lab.
+- **Wizard warnings:** the TPM warning on SRV1 is expected. Should password writeback fail at the end, select **Previous** and then **Next**. The Health agent warning disappears after **Exit**.
+- **Read-only in the cloud:** attributes that come from AD can only be changed in AD.
+- **OU filter:** take an OU out of the filter and its users are deleted in Entra ID. They can be restored for 30 days.
+- **Where are CL1 and CL2?** They sit in `OU=Cloud` but stay invisible in Entra ID for now. Connect Sync only exports computers whose `userCertificate` the client wrote during hybrid join – that happens on Day 2.
 
-**Note:** Synced attributes are read-only in Entra ID. Change them in AD.
+### Background
 
-**Note:** If you later remove an OU from the filter, its users are deleted in Entra ID. You can restore them for 30 days.
+- **Customize instead of Express:** Express assumes a routable domain. `training.flane` isn't one, so users sign in with the suffix of your custom domain.
+- **No Seamless SSO:** once Windows devices are joined (Day 2), they get single sign-on from the Primary Refresh Token (PRT). Seamless SSO only matters for older domain-joined devices.
+- **Tier 0:** whoever controls the sync server controls your identities. Protect SRV1 like a domain controller.
 
-**Note:** CL1 and CL2 are in `OU=Cloud`, but they don't show up in Entra ID yet. Connect Sync only takes computers whose `userCertificate` was written by the client during hybrid join. That happens on Day 2.
-
-**Why Customize:** Express settings expect a routable domain. `training.flane` isn't routable, so the sign-in suffix has to be your custom domain.
-
-**Why no Seamless SSO:** Windows devices get single sign-on through the Primary Refresh Token (PRT) once they are joined (Day 2). Seamless SSO is only needed for older domain-joined devices.
-
-**Why Tier 0:** The sync server controls your identities. Treat SRV1 like a domain controller.
-
-**Optional:** SRV1: start a delta sync in PowerShell and watch it in the Synchronization Service Manager:
+**Optional:** on SRV1, trigger a delta sync from PowerShell and follow it in the Synchronization Service Manager:
 
 ```powershell
 Start-ADSyncSyncCycle -PolicyType Delta
