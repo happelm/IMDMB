@@ -4,7 +4,7 @@ redirect_from:
 title: 'Exercise 2.1 – Limit enrollment per user and platform'
 lab:
     title: 'Exercise 2.1 – Limit enrollment per user and platform'
-    module: 'Day 2 – Windows devices in'
+    module: 'Day 2 – Windows devices in: join, enroll, configure'
 ---
 
 # Exercise 2.1 – Limit enrollment per user and platform

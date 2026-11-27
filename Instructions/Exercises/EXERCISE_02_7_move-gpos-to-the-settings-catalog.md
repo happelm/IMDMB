@@ -4,7 +4,7 @@ redirect_from:
 title: 'Exercise 2.7 – Move GPOs to the settings catalog'
 lab:
     title: 'Exercise 2.7 – Move GPOs to the settings catalog'
-    module: 'Day 2 – Windows devices in'
+    module: 'Day 2 – Windows devices in: join, enroll, configure'
 ---
 
 # Exercise 2.7 – Move GPOs to the settings catalog

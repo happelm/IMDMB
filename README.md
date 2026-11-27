@@ -29,11 +29,11 @@ Lab tenant and licenses, custom domain and DNS records, hybrid identity with Mic
 | 1.3 | [Synchronize AD users with Connect Sync](Instructions/Exercises/EXERCISE_01_3_synchronize-ad-users-with-connect-sync.md) | 45 min |
 | 1.4 | [Build device groups and brand the Company Portal](Instructions/Exercises/EXERCISE_01_4_build-device-groups-and-brand-the-company-portal.md) | 30 min |
 
-### Day 2 – Windows devices in
+### Day 2 – Windows devices in: join, enroll, configure
 
 Enrollment restrictions, roles and permissions, Entra join and single sign-on, Microsoft Entra hybrid join by GPO, co-management with Configuration Manager, configuration profiles, assignment filters and CSPs, Group Policy analytics.
 
-**Day summary:** [Day 2 – Windows devices in](Instructions/Summaries/DAY_02_summary.md)
+**Day summary:** [Day 2 – Windows devices in: join, enroll, configure](Instructions/Summaries/DAY_02_summary.md)
 
 | Exercise | Title | Time |
 |---|---|---|
@@ -113,7 +113,7 @@ A recap of each day, lesson by lesson, with sources – for after the course.
 | Day | Summary |
 |---|---|
 | 1 | [Identity first](Instructions/Summaries/DAY_01_summary.md) |
-| 2 | [Windows devices in](Instructions/Summaries/DAY_02_summary.md) |
+| 2 | [Windows devices in: join, enroll, configure](Instructions/Summaries/DAY_02_summary.md) |
 | 3 | [Windows ready for work](Instructions/Summaries/DAY_03_summary.md) |
 | 4 | [Android and compliance](Instructions/Summaries/DAY_04_summary.md) |
 | 5 | [iPhone, iPad, passwordless](Instructions/Summaries/DAY_05_summary.md) |

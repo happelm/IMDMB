@@ -185,7 +185,7 @@ Exercise: [1.4 – Build device groups and brand the Company Portal](../Exercise
 3. Exercise 1.3: installed Entra Connect Sync on SRV1 with PHS and password writeback, synchronized `OU=Cloud` and licensed User1 and User2.
 4. Exercise 1.4: created the dynamic groups `All Windows 11 Devices` and `All Android Devices` and branded the Company Portal.
 
-## Coming up on Day 2 – Windows devices in
+## Coming up on Day 2 – Windows devices in: join, enroll, configure
 
 Who may enroll which device, delegated administration with scope tags, CL3 into Entra join, CL1 and CL2 into hybrid join, ConfigMgr cloud attach, configuration profiles and the move from Group Policy.
 

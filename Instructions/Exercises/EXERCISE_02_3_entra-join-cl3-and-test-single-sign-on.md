@@ -4,7 +4,7 @@ redirect_from:
 title: 'Exercise 2.3 – Entra join CL3 and test single sign-on'
 lab:
     title: 'Exercise 2.3 – Entra join CL3 and test single sign-on'
-    module: 'Day 2 – Windows devices in'
+    module: 'Day 2 – Windows devices in: join, enroll, configure'
 ---
 
 # Exercise 2.3 – Entra join CL3 and test single sign-on
