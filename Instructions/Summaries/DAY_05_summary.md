@@ -1,10 +1,10 @@
 ---
 redirect_from:
   - /Instructions/Notes/DAY_05_notes.html
-title: 'Day 5 summary – iPhone, iPad, passwordless'
+title: 'Day 5 summary – Managing iOS devices'
 ---
 
-# Day 5 summary – iPhone, iPad, passwordless
+# Day 5 summary – Managing iOS devices
 
 > This page recaps the five lessons of Day 5 in the order of the slides, with the sources behind each statement. It is not a transcript. Points labeled "trainer recommendation" come from field experience, not from Microsoft documentation. Apple sources are named as such. "Lab observation" marks something the trainer saw in a lab tenant that Microsoft doesn't document.
 

@@ -4,7 +4,7 @@ redirect_from:
 title: 'Exercise 5.1 – Connect Intune to Apple with the push certificate'
 lab:
     title: 'Exercise 5.1 – Connect Intune to Apple with the push certificate'
-    module: 'Day 5 – iPhone, iPad, passwordless'
+    module: 'Day 5 – Managing iOS devices'
 ---
 
 # Exercise 5.1 – Connect Intune to Apple with the push certificate

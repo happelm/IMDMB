@@ -4,7 +4,7 @@ redirect_from:
 title: 'Exercise 5.5 – Sign in with a passkey instead of a password'
 lab:
     title: 'Exercise 5.5 – Sign in with a passkey instead of a password'
-    module: 'Day 5 – iPhone, iPad, passwordless'
+    module: 'Day 5 – Managing iOS devices'
 ---
 
 # Exercise 5.5 – Sign in with a passkey instead of a password

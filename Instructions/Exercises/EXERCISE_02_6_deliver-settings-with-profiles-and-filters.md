@@ -4,7 +4,7 @@ redirect_from:
 title: 'Exercise 2.6 – Deliver settings with profiles and filters'
 lab:
     title: 'Exercise 2.6 – Deliver settings with profiles and filters'
-    module: 'Day 2 – Windows devices in: join, enroll, configure'
+    module: 'Day 2 – Managing Windows devices'
 ---
 
 # Exercise 2.6 – Deliver settings with profiles and filters

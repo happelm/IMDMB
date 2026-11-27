@@ -4,7 +4,7 @@ redirect_from:
 title: 'Exercise 5.3 – Deploy Teams with an app configuration'
 lab:
     title: 'Exercise 5.3 – Deploy Teams with an app configuration'
-    module: 'Day 5 – iPhone, iPad, passwordless'
+    module: 'Day 5 – Managing iOS devices'
 ---
 
 # Exercise 5.3 – Deploy Teams with an app configuration

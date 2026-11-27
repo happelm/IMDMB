@@ -1,10 +1,10 @@
 ---
 redirect_from:
   - /Instructions/Notes/DAY_02_notes.html
-title: 'Day 2 summary – Windows devices in: join, enroll, configure'
+title: 'Day 2 summary – Managing Windows devices'
 ---
 
-# Day 2 summary – Windows devices in: join, enroll, configure
+# Day 2 summary – Managing Windows devices
 
 > This page recaps the seven lessons of Day 2 in the order of the slides, with the sources behind each statement. It is not a transcript. Points labeled "trainer recommendation" come from field experience, not from Microsoft documentation. Links labeled "community" lead to projects outside Microsoft.
 

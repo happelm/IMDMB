@@ -4,7 +4,7 @@ redirect_from:
 title: 'Exercise 5.2 – Prepare iOS restrictions, updates and compliance'
 lab:
     title: 'Exercise 5.2 – Prepare iOS restrictions, updates and compliance'
-    module: 'Day 5 – iPhone, iPad, passwordless'
+    module: 'Day 5 – Managing iOS devices'
 ---
 
 # Exercise 5.2 – Prepare iOS restrictions, updates and compliance

@@ -4,7 +4,7 @@ redirect_from:
 title: 'Exercise 2.5 – Cloud attach ConfigMgr and hand workloads to Intune'
 lab:
     title: 'Exercise 2.5 – Cloud attach ConfigMgr and hand workloads to Intune'
-    module: 'Day 2 – Windows devices in: join, enroll, configure'
+    module: 'Day 2 – Managing Windows devices'
 ---
 
 # Exercise 2.5 – Cloud attach ConfigMgr and hand workloads to Intune

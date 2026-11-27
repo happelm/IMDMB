@@ -4,7 +4,7 @@ redirect_from:
 title: 'Exercise 2.4 – Bring CL1 and CL2 to hybrid join'
 lab:
     title: 'Exercise 2.4 – Bring CL1 and CL2 to hybrid join'
-    module: 'Day 2 – Windows devices in: join, enroll, configure'
+    module: 'Day 2 – Managing Windows devices'
 ---
 
 # Exercise 2.4 – Bring CL1 and CL2 to hybrid join

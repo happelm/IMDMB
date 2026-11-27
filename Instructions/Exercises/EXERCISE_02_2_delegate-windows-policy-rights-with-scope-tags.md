@@ -4,7 +4,7 @@ redirect_from:
 title: 'Exercise 2.2 – Delegate Windows policy rights with scope tags'
 lab:
     title: 'Exercise 2.2 – Delegate Windows policy rights with scope tags'
-    module: 'Day 2 – Windows devices in: join, enroll, configure'
+    module: 'Day 2 – Managing Windows devices'
 ---
 
 # Exercise 2.2 – Delegate Windows policy rights with scope tags

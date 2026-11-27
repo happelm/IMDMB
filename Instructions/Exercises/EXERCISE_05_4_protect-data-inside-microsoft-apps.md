@@ -4,7 +4,7 @@ redirect_from:
 title: 'Exercise 5.4 – Protect data inside Microsoft apps'
 lab:
     title: 'Exercise 5.4 – Protect data inside Microsoft apps'
-    module: 'Day 5 – iPhone, iPad, passwordless'
+    module: 'Day 5 – Managing iOS devices'
 ---
 
 # Exercise 5.4 – Protect data inside Microsoft apps
