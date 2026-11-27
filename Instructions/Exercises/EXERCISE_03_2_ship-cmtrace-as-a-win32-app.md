@@ -11,11 +11,11 @@ lab:
 
 **Estimated time:** 30 minutes
 
-**Goal:** Deploy CMTrace as a required Win32 app and follow the install on CL3 in the Intune Management Extension log.
+**Goal:** Roll out CMTrace as a required Win32 app and trace the install on CL3 in the Intune Management Extension log.
 
-1. Intune admin center → Apps → Windows → Create → **Windows app (Win32)**. Select the package `C:\Scripts\cmtrace.intunewin`. It already contains `cmtraceinstall.ps1` and `cmtraceremove.ps1`, so you don't need to package anything.
-2. App information: name `CMTrace`, version `5.0`, logo `FlaneLogo.png` from `C:\Scripts`. Fill in the other required fields as you like.
-3. Program and detection:
+1. In the Intune admin center, go to Apps → Windows → Create → **Windows app (Win32)** and select the package `C:\Scripts\cmtrace.intunewin`. `cmtraceinstall.ps1` and `cmtraceremove.ps1` are already inside, so there is nothing to package.
+2. Under App information, enter the name `CMTrace`, version `5.0` and the logo `FlaneLogo.png` from `C:\Scripts`. The remaining required fields are up to you.
+3. Set program and detection as follows:
 
    | Setting | Value |
    |---|---|
@@ -24,17 +24,18 @@ lab:
    | Install behavior | System |
    | Detection rules | Manually configure: **File**, path `C:\Windows`, file or folder `CMTrace.exe`, detection method **File or folder exists** |
 
-4. Assign it as **Required** to `All Windows 11 Devices`.
-5. CL3: wait until CMTrace is installed (the Intune Management Extension checks for new Win32 apps every hour, a restart of CL3 is faster). Open `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AppWorkload.log` with CMTrace and find download, install and detection of `CMTrace`.
+4. Assign the app as **Required** to `All Windows 11 Devices`.
+5. On CL3, wait for CMTrace to install – the Intune Management Extension looks for new Win32 apps every hour, and restarting CL3 is quicker. Then open `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AppWorkload.log` in CMTrace and locate the download, install and detection of `CMTrace`.
 
 ### Checkpoint
 
-- [ ] `C:\Windows\CMTrace.exe` exists on CL3
-- [ ] `AppWorkload.log` shows the install and the detection of `CMTrace`
-- [ ] The app shows **Installed** for CL3 in the Intune admin center
+- [ ] CL3 has `C:\Windows\CMTrace.exe`
+- [ ] `AppWorkload.log` records the install and the detection of `CMTrace`
+- [ ] The Intune admin center reports **Installed** for CL3
 
-**Note:** The Intune Management Extension installs itself the first time a Win32 app or PowerShell script targets the user or device, so the first Win32 app takes longer.
+### Good to know
 
-**Why:** The detection rule decides whether Intune reports **Installed** – the exit code of the install command alone is not enough.
+- **First Win32 app is slower:** the Intune Management Extension installs itself the first time a Win32 app or PowerShell script targets the user or device.
+- **Dependencies:** only Win32 apps can depend on each other (up to 100 per app graph). Intune installs the dependencies before the app, but in no set order among themselves.
 
-**Note:** Dependencies between apps exist only for Win32 apps (maximum 100 per app graph). Intune installs dependencies before the app, but in no fixed order among themselves.
+**Background:** Whether Intune reports **Installed** depends on the detection rule – the exit code of the install command on its own doesn't settle it.
