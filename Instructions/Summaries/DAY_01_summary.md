@@ -32,7 +32,7 @@ title: 'Day 1 summary – Identity first'
 | CL1, CL2 | Domain joined with the ConfigMgr client, used by User1/User2 – hybrid joined on Day 2 |
 | CL3, CL4 | Waiting in OOBE – Entra join on Day 2, Windows Autopilot on Day 3 |
 
-Online participants open the vLab from the Fast Lane Remote Labs Services portal (`https://portal.remotelabs.io/`). The lab files are in `C:\Scripts` on the vLab host.
+Online participants open the vLab from the Remote Labs Services portal (`https://portal.remotelabs.io/`). The lab files are in `C:\Scripts` on the vLab host.
 
 - Do all exercises **on the lab host**, not on your own notebook. A corporate browser is normally signed in to your production tenant, and working in the wrong tenant is the most frequent and most dangerous lab mistake.
 - Two weeks after launch the tenant is gone for good. Don't store anything there that you need later.

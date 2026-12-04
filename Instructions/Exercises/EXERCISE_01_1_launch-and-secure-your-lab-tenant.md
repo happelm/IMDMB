@@ -16,7 +16,7 @@ lab:
 Work on the lab host only. The browser on your own notebook is usually signed in to your company tenant – one wrong tab and you change production.
 
 > [!IMPORTANT]
-> **Online participants (Fast Lane Remote Labs) – copy and paste:** copy with **Ctrl+Shift+Alt+C** and paste with **Ctrl+Shift+Alt+V**. The normal Ctrl+C / Ctrl+V don't work between your computer and the remote lab.
+> **Online participants (Remote Labs) – copy and paste:** copy with **Ctrl+Shift+Alt+C** and paste with **Ctrl+Shift+Alt+V**. The normal Ctrl+C / Ctrl+V don't work between your computer and the remote lab.
 
 1. Go to `https://lms.godeploy.it` on the lab host and create an account of your own with **Register Now**. Use the registration form – **Sign in with Microsoft** fails in most cases.
 2. Enter the product key from the trainer, then start the course with **Launch Lab**. Give provisioning a few minutes.

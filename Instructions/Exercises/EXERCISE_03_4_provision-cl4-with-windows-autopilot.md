@@ -14,7 +14,7 @@ lab:
 **Goal:** Upload the hardware hash of CL4 straight from OOBE, give it a user-driven Entra join profile and deploy CL4 as User2.
 
 > [!IMPORTANT]
-> **Online participants (Fast Lane Remote Labs) – keyboard layout:** the remote lab session converts the keyboard layout twice. Characters such as `@`, `-`, `$`, `;` or `"` may land on odd keys – which matters for the PowerShell lines in **Upload the hardware hash** and for signing in as User2 in **Deploy CL4**.
+> **Online participants (Remote Labs) – keyboard layout:** the remote lab session converts the keyboard layout twice. Characters such as `@`, `-`, `$`, `;` or `"` may land on odd keys – which matters for the PowerShell lines in **Upload the hardware hash** and for signing in as User2 in **Deploy CL4**.
 >
 > **A character comes out wrong?** Press **Shift+F10** (it works on every OOBE screen), type `osk` and press Enter. The on-screen keyboard opens, and you click the characters you need. On a Mac, go for the on-screen keyboard from the start.
 

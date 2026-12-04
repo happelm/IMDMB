@@ -14,7 +14,7 @@ lab:
 **Goal:** Switch on MDM auto-enrollment, join CL3 to Microsoft Entra ID as User1 straight from OOBE (no Autopilot), watch it arrive in Intune and try single sign-on to cloud and on-premises resources.
 
 > [!IMPORTANT]
-> **Online participants (Fast Lane Remote Labs) – keyboard layout:** the remote lab session converts the keyboard layout twice. On a German keyboard, pick **English (US)** when CL3 asks for the layout during OOBE – that is the only way to type characters such as `@` and `-`. Any other layout scatters them across odd keys (not simply the US positions).
+> **Online participants (Remote Labs) – keyboard layout:** the remote lab session converts the keyboard layout twice. On a German keyboard, pick **English (US)** when CL3 asks for the layout during OOBE – that is the only way to type characters such as `@` and `-`. Any other layout scatters them across odd keys (not simply the US positions).
 >
 > **Working from a Mac, or a character still missing?** At OOBE, press **Shift+F10**, type `osk` and press Enter. The on-screen keyboard opens, and you click the characters you need.
 
