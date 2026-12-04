@@ -164,7 +164,7 @@ Passwords are on the pod card from the trainer.
 ### Tools
 
 - Lab files: the trainer gives you a link to the course share; copy its `Scripts` folder to `C:\Scripts` on your vLab host. Later the lab files come as a ZIP download from this repository.
-- Online participants open the vLab host with the link from the Fast Lane Remote Labs Services portal (`https://portal.remotelabs.io/`); in the classroom you sit in front of your lab host. Work on your lab host, never on your own notebook. Use Remote Desktop Connection Manager on the lab host to reach the VMs. If one client misbehaves, continue on the other one and tell the trainer.
+- Online participants open the vLab host with the link from the Remote Labs Services portal (`https://portal.remotelabs.io/`); in the classroom you sit in front of your lab host. Work on your lab host, never on your own notebook. Use Remote Desktop Connection Manager on the lab host to reach the VMs. If one client misbehaves, continue on the other one and tell the trainer.
 - CMTrace for all .log files – Intune Management Extension logs in `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs`
 - Microsoft 365 admin center: admin.cloud.microsoft · Intune admin center: intune.microsoft.com · Entra admin center: entra.microsoft.com
 - Scripts used in the labs: [Labfiles folder in this repository](Labfiles)
