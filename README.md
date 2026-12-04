@@ -1,6 +1,6 @@
 # IMDMB – Intune Modern Device Management Intensiv Bundle
 
-Lab instructions for the five-day Fast Lane Masterclass Intune Modern Device Management Intensiv Bundle: three days Windows, one day Android, one day iOS/iPadOS.
+Lab instructions for the five-day Masterclass Intune Modern Device Management Intensiv Bundle: three days Windows, one day Android, one day iOS/iPadOS.
 
 - **Read online:** <https://happelm.github.io/IMDMB/>
 - **Day summaries:** a recap of each course day with sources – [jump to the list](#day-summaries)
