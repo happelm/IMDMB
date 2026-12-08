@@ -32,21 +32,25 @@ Every profile in this exercise starts in the Intune admin center under Devices �
 
 5. In the **Settings catalog**, build the profile `Win CO SC OneDrive Settings` and set OneDrive → **Silently sign in users to the OneDrive sync app with their Windows credentials** to Enabled. Assign it to `Cloud Users`.
 6. In the **Properties catalog**, build the profile `Win Inventory` with every property class except Registry. Assign it to `All Windows 11 Devices`.
-7. On CL3, select **Sync** under Access work or school → your account → Info, then check:
-    - In Task Manager, **End task** is blocked.
-    - Under Access work or school → Info → **Create report**, the profiles appear.
+7. On CL3, select **Sync** under Access work or school → your account → Info, then check under Access work or school → Info → **Create report** that the profiles appear.
 8. In the Intune admin center, open Devices → Windows → CL3 → **Device configuration** for the status of each profile. Open one profile, go to **Device assignment status** and select **Generate report**.
+9. Test the Task Manager block as a standard user: User1 joined CL3 and is therefore a local administrator, and the setting only applies to non-administrators.
+    - Sign out of CL3, reconnect with **enhanced session** and sign in as `User2@<your domain>` with the **password**. If Windows Hello setup starts, skip it.
+    - Open Task Manager, select any of your own processes (for example Notepad) and try **End task** – it is blocked.
+    - Sign out and sign in again as User1.
 
 ### Checkpoint
 
 - [ ] Every profile reports **Succeeded** for CL3
 - [ ] The preview of `Win Corporate Devices` shows CL1–CL3
+- [ ] As User2, **End task** in Task Manager is blocked on CL3
 - [ ] At 18:00, CL3 restarts
 
 ### Good to know
 
 - **Filters:** a tenant holds up to 200 assignment filters. Exclusions can't mix user and device groups – that is what a filter is for.
 - **Properties catalog:** its data can take up to 24 hours to appear in Resource Explorer.
+- **End processes from Task Manager:** maps to `TaskManager/AllowEndTask` and blocks non-administrators only. Local administrators can still end tasks, even though the policy arrived.
 - **Check-in:** a device checks in on its own about every 8 hours. A manual sync or a restart speeds that up; the portal status follows the device, never the reverse.
 
 **Background:** Whether template, settings catalog or custom OMA-URI – everything ends up as CSP settings on the device. The CSP documentation on Learn gives you path, format and scope for each setting.
