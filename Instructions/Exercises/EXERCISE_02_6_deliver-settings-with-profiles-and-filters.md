@@ -36,14 +36,14 @@ Every profile in this exercise starts in the Intune admin center under Devices �
 8. In the Intune admin center, open Devices → Windows → CL3 → **Device configuration** for the status of each profile. Open one profile, go to **Device assignment status** and select **Generate report**.
 9. Test the Task Manager block as a standard user: User1 joined CL3 and is therefore a local administrator, and the setting only applies to non-administrators.
     - Sign out of CL3, reconnect with **enhanced session** and sign in as `User2@<your domain>` with the **password**. If Windows Hello setup starts, skip it.
-    - Open Task Manager, select any of your own processes (for example Notepad) and try **End task** – it is blocked.
+    - Open Task Manager, select any process, even one of your own such as Notepad – **End task** is grayed out.
     - Sign out and sign in again as User1.
 
 ### Checkpoint
 
 - [ ] Every profile reports **Succeeded** for CL3
 - [ ] The preview of `Win Corporate Devices` shows CL1–CL3
-- [ ] As User2, **End task** in Task Manager is blocked on CL3
+- [ ] As User2, **End task** in Task Manager is grayed out on CL3
 - [ ] At 18:00, CL3 restarts
 
 ### Good to know
