@@ -35,7 +35,8 @@ Every profile in this exercise starts in the Intune admin center under Devices �
 7. On CL3, select **Sync** under Access work or school → your account → Info, then check under Access work or school → Info → **Create report** that the profiles appear.
 8. In the Intune admin center, open Devices → Windows → CL3 → **Device configuration** for the status of each profile. Open one profile, go to **Device assignment status** and select **Generate report**.
 9. Test the Task Manager block as a standard user: User1 joined CL3 and is therefore a local administrator, and the setting only applies to non-administrators.
-    - Sign out of CL3, reconnect with **enhanced session** and sign in as `User2@<your domain>` with the **password**. If Windows Hello setup starts, skip it.
+    - Sign out of CL3 and sign in as `User2@<your domain>` with the **password** in the **basic console** – close the enhanced session dialog. Enhanced session runs over RDP, and User2 has no Remote Desktop sign-in right on CL3.
+    - If Windows Hello setup starts, close the MFA window. That cancels the setup and takes you to the desktop. Once MFA is confirmed, the PIN can no longer be skipped.
     - Open Task Manager, select any process, even one of your own such as Notepad – **End task** is grayed out.
     - Sign out and sign in again as User1.
 
