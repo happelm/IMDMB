@@ -49,7 +49,7 @@ Enrollment restrictions, roles and permissions, Entra join and single sign-on, M
 
 ### Day 3 – Windows ready for work
 
-Store, Microsoft 365, web link, MSI and Win32 apps, Windows Update rings, feature and driver updates, Windows Autopilot, device actions (talk), optional macOS lesson (trainer demo).
+Store, Microsoft 365, web link, MSI and Win32 apps, Windows Update rings, feature and driver updates, Windows Autopilot, device actions (talk), endpoint security with antivirus, attack surface reduction, BitLocker, Windows LAPS and Endpoint Privilege Management, optional macOS lesson (trainer demo).
 
 **Day summary:** [Day 3 – Windows ready for work](Instructions/Summaries/DAY_03_summary.html)
 
@@ -59,6 +59,9 @@ Store, Microsoft 365, web link, MSI and Win32 apps, Windows Update rings, featur
 | 3.2 | [Ship CMTrace as a Win32 app](Instructions/Exercises/EXERCISE_03_2_ship-cmtrace-as-a-win32-app.html) | 30 min |
 | 3.3 | [Build update rings and steer feature and driver updates](Instructions/Exercises/EXERCISE_03_3_build-update-rings-and-steer-feature-and-driver-updates.html) | 45 min |
 | 3.4 | [Provision CL4 with Windows Autopilot](Instructions/Exercises/EXERCISE_03_4_provision-cl4-with-windows-autopilot.html) | 75 min |
+| 3.5 | [Harden Windows with endpoint security policies](Instructions/Exercises/EXERCISE_03_5_harden-windows-with-endpoint-security-policies.html) (draft) | 40 min |
+| 3.6 | [Rotate the local admin password with Windows LAPS](Instructions/Exercises/EXERCISE_03_6_rotate-the-local-admin-password-with-windows-laps.html) (draft) | 30 min |
+| 3.7 | [Elevate as a standard user with EPM](Instructions/Exercises/EXERCISE_03_7_elevate-as-a-standard-user-with-epm.html) (draft) | 45 min |
 
 ### Joining on Day 4
 
@@ -126,7 +129,7 @@ A recap of each day, lesson by lesson, with sources – for after the course.
 
 ## About this guide
 
-> **Status:** All labs have been tested in this course.
+> **Status:** All labs have been tested in this course, except those marked (draft).
 
 Each lab lists its goal, the steps at task level (not every click) and a checkpoint you confirm before moving on. The Windows labs build on each other – work through them in order and do not reset your VMs between days.
 

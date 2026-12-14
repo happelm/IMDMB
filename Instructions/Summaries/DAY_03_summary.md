@@ -18,6 +18,8 @@ title: 'Day 3 summary – Windows ready for work'
 - Eligible devices get hotpatch by default. Opt out only with a good reason.
 - Autopilot needs the hardware hash in your tenant and an assigned profile **before** OOBE begins.
 - **Retire** isn't made for corporate Entra joined Windows devices. Use Wipe, Fresh Start or Autopilot reset.
+- One owner per setting: endpoint security policies, baselines and profiles conflict when they set the same setting differently.
+- ASR rules start in **Audit**. Windows LAPS manages one local admin account per device. EPM lets standard users elevate single files instead of being local admins.
 
 ## Lesson 3.1 – Windows app types
 
@@ -112,7 +114,54 @@ Source: [Retire a device](https://learn.microsoft.com/intune/device-management/a
 
 Exercise: [3.4 – Provision CL4 with Windows Autopilot](../Exercises/EXERCISE_03_4_provision-cl4-with-windows-autopilot.html)
 
-## Lesson 3.5 – macOS with Intune (optional)
+## Lesson 3.5 – Endpoint security
+
+**Policy types and conflicts**
+
+- Endpoint security policies are focused security profiles, one job each: antivirus, disk encryption, firewall, endpoint detection and response, attack surface reduction and account protection. Endpoint Privilege Management sits in the same node.
+- All Intune configuration policy types count the same. When endpoint security policies, security baselines, configuration profiles or the settings catalog set the same setting to different values, the setting can fail to apply and is flagged as **Conflict** – you resolve it by hand. Plan per setting which policy type owns it.
+- Compliance policies are different: when a compliance policy and a configuration policy set the same setting, the compliance value wins.
+
+Sources: [Manage endpoint security in Intune](https://learn.microsoft.com/intune/device-security/endpoint-security-policies) · [Manage device security with endpoint security policies](https://learn.microsoft.com/intune/device-configuration/endpoint-security/manage-policies)
+
+**Antivirus and attack surface reduction**
+
+- ASR rule modes: **Off** (0), **Block** (1), **Audit** (2), **Warn** (6), **Not configured** (5, like Off but without the conflict potential). `Get-MpPreference` lists the rule GUIDs and their modes on the client.
+- Audit first: Event Viewer → Applications and Services Logs → Microsoft → Windows → Windows Defender → Operational shows event **1122** (audit) and **1121** (block). The ASR rules report needs Defender for Endpoint Plan 2 or Defender for Business; without it, the event log is the only source.
+
+Sources: [ASR rules overview](https://learn.microsoft.com/defender-endpoint/attack-surface-reduction-rules-overview#modes-for-asr-rules) · [ASR events in Event Viewer](https://learn.microsoft.com/defender-endpoint/attack-surface-reduction-windows-events) · [Test your ASR rules deployment](https://learn.microsoft.com/defender-endpoint/attack-surface-reduction-rules-deployment-test)
+
+**BitLocker**
+
+- Silent encryption needs an Entra joined or hybrid joined device with TPM, native UEFI, Secure Boot and WinRE. Standard users additionally need **Allow Standard User Encryption**.
+- Entra join can encrypt a device automatically with XTS-AES 128-bit. A BitLocker policy that arrives later doesn't re-encrypt: if the encryption method differs, the device reports an error although it is encrypted.
+- Devices → Monitor → **Encryption report** shows readiness, status and the reason per device; the recovery key is on the device page under **Recovery keys**.
+
+Sources: [Encrypt Windows devices with BitLocker](https://learn.microsoft.com/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows) · [Disk encryption settings](https://learn.microsoft.com/intune/device-configuration/endpoint-security/ref-disk-encryption-settings) · [Troubleshoot BitLocker with the encryption report](https://learn.microsoft.com/troubleshoot/mem/intune/device-protection/troubleshoot-bitlocker-admin-center)
+
+**Windows LAPS**
+
+- Windows LAPS manages **one** local administrator account per device. Assign one LAPS policy per device, to device groups – never to user groups.
+- For Entra joined devices, LAPS has to be enabled in the Entra device settings first; hybrid joined devices don't need that switch.
+- Since Windows 11 24H2, **automatic account management** can create and manage a custom administrator account. Without it, LAPS only manages accounts that already exist.
+- Reading the password takes `microsoft.directory/deviceLocalCredentials/password/read` (for example Cloud Device Administrator). The device action **Rotate local admin password** takes the Intune permission Remote tasks → **Rotate Local Admin Password**, which no built-in Intune role includes.
+- Post-authentication actions reset the password (and sign out the account) after it has been used.
+
+Sources: [Intune support for Windows LAPS](https://learn.microsoft.com/intune/device-security/laps/overview) · [Deploy Windows LAPS policy](https://learn.microsoft.com/intune/device-security/laps/deploy-policy) · [Windows LAPS in Microsoft Entra ID](https://learn.microsoft.com/entra/identity/devices/howto-manage-local-admin-passwords)
+
+**Endpoint Privilege Management**
+
+- Users work as standard users and elevate single files. Elevation types: **Automatic**, **User confirmed** (with business justification and/or Windows authentication), **Elevate as current user**, **Support approved** and **Deny**.
+- The EPM agent is installed only when a **Windows elevation settings policy** that enables EPM arrives. Rules go into **Windows elevation rules policies**; the **default elevation response** covers every file without a rule.
+- Child process behavior: **Require rule to elevate** lets a child process elevate only with a rule of its own; allowing all child processes skips rule evaluation for them.
+- Support approved requests land under **Elevation requests**. Approving needs its own permission (**Endpoint Privilege Management Elevation Requests**), and Intune doesn't notify admins about new requests.
+- License: since July 2026, Microsoft 365 E5 includes EPM; other plans need the Intune Suite or the EPM add-on.
+
+Sources: [Endpoint Privilege Management overview](https://learn.microsoft.com/intune/epm/overview) · [Create elevation rules](https://learn.microsoft.com/intune/epm/create-elevation-rules) · [Support approved elevations](https://learn.microsoft.com/intune/epm/manage-support-approvals) · [Intune planning guide – licensing](https://learn.microsoft.com/intune/fundamentals/planning-guide#step-3---determine-costs-and-licensing)
+
+Exercises: [3.5 – Harden Windows with endpoint security policies](../Exercises/EXERCISE_03_5_harden-windows-with-endpoint-security-policies.html) · [3.6 – Rotate the local admin password with Windows LAPS](../Exercises/EXERCISE_03_6_rotate-the-local-admin-password-with-windows-laps.html) · [3.7 – Elevate as a standard user with EPM](../Exercises/EXERCISE_03_7_elevate-as-a-standard-user-with-epm.html)
+
+## Lesson 3.6 – macOS with Intune (optional)
 
 This lesson is taught only when the class chooses it. It covers Apple basics in short, enrolling a Mac with automated device enrollment, Platform SSO, configuration, apps and shell scripts, security and support. The trainer demonstrates a Mac from unboxing to Platform SSO; there is no participant exercise. The details are on the lesson's slides in your course PDF.
 
@@ -122,6 +171,9 @@ This lesson is taught only when the class chooses it. It covers Apple basics in 
 2. Exercise 3.2: packaged CMTrace as a Win32 app and deployed it.
 3. Exercise 3.3: built update rings and controlled feature and driver updates.
 4. Exercise 3.4: provisioned CL4 with Windows Autopilot.
+5. Exercise 3.5: protected your Windows clients with antivirus and attack surface reduction policies and checked BitLocker on CL3.
+6. Exercise 3.6: let Windows LAPS create and rotate a local administrator account.
+7. Exercise 3.7: let User2 elevate as a standard user with Endpoint Privilege Management.
 
 ## Before Day 4
 
