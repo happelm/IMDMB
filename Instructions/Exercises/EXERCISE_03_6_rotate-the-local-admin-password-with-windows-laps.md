@@ -107,7 +107,7 @@ lab:
 
 - **Passphrase:** six random long words are easy to read and to type – no special characters that land on another key when the keyboard layout is translated. Passphrases need Windows 11 24H2 or later; older devices need a password complexity setting instead.
 - **Post-authentication actions:** a LAPS password that was used is a known password. The reset after the delay keeps it valid for one support case only.
-- **Rotating is its own right:** the device action needs the Intune permissions Managed devices **Read**, Organization **Read** and Remote tasks **Rotate Local Admin Password**. Learn states that no Intune built-in role and not the Entra role Intune Administrator include the last one – in production, give your help desk a custom Intune role.
+- **Rotating is its own right:** the device action needs the Intune permissions Managed devices **Read**, Organization **Read** and Remote tasks **Rotate Local Admin Password**. Learn states that no Intune built-in role and not the Entra role Intune Administrator include the last one – your tenant admin (Global Administrator) can rotate, as you saw in step 8; in production, give your help desk a custom Intune role.
 - **Reading the password is its own right:** `DeviceLocalCredential.ReadBasic.All` shows backup and rotation time, not the password. In Microsoft Entra ID, a role with `microsoft.directory/deviceLocalCredentials/password/read` is needed, for example Cloud Device Administrator.
 - **One LAPS policy per device:** don't assign two LAPS policies to the same device, and don't assign LAPS to user groups. LAPS manages exactly one account per device, and conflicting policies stop the backup.
 - **Before a retire or delete:** save the LAPS password – see Lesson 3.4 on device actions.
@@ -116,5 +116,4 @@ lab:
 <!-- Sources: Learn – Configure policy settings for Windows LAPS (AutomaticAccountManagement*, 24H2+, PostAuthenticationActions reset + logoff, delay hours); Deploy Windows LAPS policy with Microsoft Intune (one policy per device, device groups); Use Windows LAPS event logs (10003/10004/10005, 10020, 10022, 10029, 10041/10042/10044); Windows LAPS passwords and passphrases (PasswordComplexity long words, PassphraseLength 3–10, 24H2+); deviceLocalCredentialInfo resource type (id = Entra deviceId); checked 2026-11-21. -->
 <!-- VERIFY: passwordBase64 encoding – UTF8 vs Unicode; Graph docs sample decodes to plain text with UTF8 -->
 <!-- Learn – Microsoft Intune support for Windows LAPS: Entra join needs LAPS enabled in Entra device settings; RBAC for rotate (no built-in role incl. Intune Administrator has Rotate Local Admin Password); checked 2026-12-14. -->
-<!-- VERIFY: tenant admin (Global Administrator) can run Rotate local admin password without a custom role -->
 <!-- VERIFY: vLab host can install Microsoft.Graph.Authentication from the PowerShell Gallery (Exercise 3.4 installs a script from there) -->

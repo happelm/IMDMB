@@ -144,7 +144,7 @@ Sources: [Encrypt Windows devices with BitLocker](https://learn.microsoft.com/in
 - Windows LAPS manages **one** local administrator account per device. Assign one LAPS policy per device, to device groups – never to user groups.
 - For Entra joined devices, LAPS has to be enabled in the Entra device settings first; hybrid joined devices don't need that switch.
 - Since Windows 11 24H2, **automatic account management** can create and manage a custom administrator account. Without it, LAPS only manages accounts that already exist.
-- Reading the password takes `microsoft.directory/deviceLocalCredentials/password/read` (for example Cloud Device Administrator). The device action **Rotate local admin password** takes the Intune permission Remote tasks → **Rotate Local Admin Password**, which no built-in Intune role includes.
+- Reading the password takes `microsoft.directory/deviceLocalCredentials/password/read` (for example Cloud Device Administrator). The device action **Rotate local admin password** takes the Intune permission Remote tasks → **Rotate Local Admin Password**, which no built-in Intune role includes. A Global Administrator can rotate (observed in class); a help desk needs a custom role.
 - Post-authentication actions reset the password (and sign out the account) after it has been used.
 
 Sources: [Intune support for Windows LAPS](https://learn.microsoft.com/intune/device-security/laps/overview) · [Deploy Windows LAPS policy](https://learn.microsoft.com/intune/device-security/laps/deploy-policy) · [Windows LAPS in Microsoft Entra ID](https://learn.microsoft.com/entra/identity/devices/howto-manage-local-admin-passwords)
