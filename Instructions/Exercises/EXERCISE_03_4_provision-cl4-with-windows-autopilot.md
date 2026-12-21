@@ -32,13 +32,19 @@ lab:
    Get-WindowsAutopilotInfoCommunity -Online
    ```
 
-3. Sign in with your tenant admin and accept the permission request for Microsoft Graph PowerShell. Wait for **1 device imported**, which takes one to four minutes. Should the sign-in time out, run the last command once more.
-4. Close PowerShell and **Turn off** CL4 in Hyper-V Manager. CL4 remains in OOBE.
+3. Sign in with your tenant admin and accept the permission request for Microsoft Graph PowerShell. Should Windows offer to register the device or let your organization manage it, choose **No, sign in to this app only** – a registered device breaks the Entra join during Autopilot later on. Wait for **1 device imported**, which takes one to four minutes. Should the sign-in time out, run the last command once more.
+4. Still in the same PowerShell window, read the serial number of CL4:
+
+   ```powershell
+   (Get-CimInstance -ClassName Win32_BIOS).SerialNumber
+   ```
+
+5. In the Intune admin center, go to Devices → Enrollment → Windows → Windows Autopilot → **Devices** and refresh until the device with this serial number appears (manufacturer Microsoft Corporation, model Virtual Machine). Open it, set **Device name** to `CL4` and save.
+6. Close PowerShell and **Turn off** CL4 in Hyper-V Manager. CL4 remains in OOBE.
 
 ## Prepare the profile
 
-5. In the Intune admin center, go to Devices → Enrollment → Windows → Windows Autopilot → **Devices** and refresh until CL4 appears (manufacturer Microsoft Corporation, model Virtual Machine, with its serial number). Open it, set **Device name** to `CL4` and save.
-6. Under Windows Autopilot → **Deployment profiles**, create a Windows PC profile named `Windows Autopilot POC`:
+7. Under Windows Autopilot → **Deployment profiles**, create a Windows PC profile named `Windows Autopilot POC`:
 
    | Setting | Value |
    |---|---|
@@ -55,9 +61,9 @@ lab:
    | Apply device name template | No |
 
    Leave it unassigned for now.
-7. In the Entra admin center under Devices, the Autopilot object of CL4 already exists (name = serial number, Microsoft Entra joined, no MDM). Under Groups → New group, create the security group `All Autopilot Devices` with membership type **Assigned** and this device as member.
-8. In `Windows Autopilot POC`, go to Assignments and include `All Autopilot Devices`. Then watch Windows Autopilot → Devices until the profile status of CL4 turns from **Not assigned** to **Assigned**, which takes about 5 minutes. **Sync** won't make it faster.
-9. Go to Devices → Enrollment → Windows → **Enrollment Status Page**, open **Default** (all users and all devices) → Properties → Settings and select Edit:
+8. In the Entra admin center under Devices, the Autopilot object of CL4 already exists (name = serial number, Microsoft Entra joined, no MDM). Under Groups → New group, create the security group `All Autopilot Devices` with membership type **Assigned** and this device as member.
+9. In `Windows Autopilot POC`, go to Assignments and include `All Autopilot Devices`. Then watch Windows Autopilot → Devices until the profile status of CL4 turns from **Not assigned** to **Assigned**, which takes about 5 minutes. **Sync** won't make it faster.
+10. Go to Devices → Enrollment → Windows → **Enrollment Status Page**, open **Default** (all users and all devices) → Properties → Settings and select Edit:
 
    | Setting | Value |
    |---|---|
@@ -68,11 +74,11 @@ lab:
 
 ## Deploy CL4
 
-10. Once the profile reads **Assigned**, start CL4, sign in as User2 and follow the Enrollment Status Page through device preparation, device setup and account setup. The Windows Hello prompt can be skipped.
+11. Once the profile reads **Assigned**, start CL4, sign in as User2 and follow the Enrollment Status Page through device preparation, device setup and account setup. The Windows Hello prompt can be skipped.
 
     > ⌨ **Online participants:** no `@` in the user name? **Shift+F10** → `osk` → Enter, and type it with the on-screen keyboard.
 
-11. On CL4, run `hostname` and make sure the Intune Management Extension sits in `C:\Program Files (x86)\Microsoft Intune Management Extension`.
+12. On CL4, run `hostname` and make sure the Intune Management Extension sits in `C:\Program Files (x86)\Microsoft Intune Management Extension`.
 
 ### Checkpoint
 
