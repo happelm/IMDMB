@@ -11,14 +11,14 @@ lab:
 
 **Estimated time:** 45 minutes
 
-**Goal:** Switch on MDM auto-enrollment, join CL3 to Microsoft Entra ID as User1 straight from OOBE (no Autopilot), watch it arrive in Intune and try single sign-on to cloud and on-premises resources.
+**Goal:** Join CL3 to Microsoft Entra ID as User1 straight from OOBE (no Autopilot), watch it arrive in Intune and try single sign-on to cloud and on-premises resources.
 
 > [!IMPORTANT]
 > **Online participants (Remote Labs) – keyboard layout:** the remote lab session converts the keyboard layout twice. On a German keyboard, pick **English (US)** when CL3 asks for the layout during OOBE – that is the only way to type characters such as `@` and `-`. Any other layout scatters them across odd keys (not simply the US positions).
 >
 > **Working from a Mac, or a character still missing?** At OOBE, press **Shift+F10**, type `osk` and press Enter. The on-screen keyboard opens, and you click the characters you need.
 
-1. In the Intune admin center, go to Devices → Enrollment → Windows → **Automatic Enrollment** and set the **MDM user scope** to **All**. The MAM user scope stays at **None**, and the MDM URLs stay as they are. The same setting is also reachable in the Entra admin center → Entra ID → Mobility (MDM and MAM) → Microsoft Intune.
+1. In the Intune admin center, go to Devices → Enrollment → Windows → **Automatic Enrollment** and confirm that the **MDM user scope** still reads **All** (Exercise 2.1).
 2. On the vLab host, connect to CL3 from **Hyper-V Manager**. CL3 boots into OOBE: call the device `CL3`, pick **Set up for work or school** and sign in as `User1@<your domain>`. The privacy questions are up to you.
 
    > ⌨ **Online participants – keyboard layout question:** pick **English (US)**, even on a German keyboard. Still no `@` or `-`? **Shift+F10** → `osk` → Enter brings up the on-screen keyboard.

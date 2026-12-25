@@ -82,7 +82,7 @@ Further rules:
 **Hotpatch, expedite and reports**
 
 - **Hotpatch** applies monthly security updates without a restart. Eligible devices get it by default, provided virtualization-based security (VBS) is running. The default is changed in Tenant administration → Windows Autopatch → Tenant management → **Tenant settings**.
-- **Expedite** policies deliver an urgent quality update faster than the ring would.
+- **Expedite** policies deliver an urgent quality update faster than the ring would. While a quality update pause is active, a device receives no expedited update until the pause ends or is removed.
 - **Windows quality update policy** (Devices → Windows updates → Quality updates → Create): since the September to October 2026 rollout, it approves monthly security updates, preview updates, out-of-band updates and .NET Framework updates – automatically or by hand – with its own deferral of 0–30 days. Earlier it held only the hotpatch setting. Its deferral replaces the ring's deferral, while deadlines and grace period still come from the ring. A device in such a policy receives only the updates approved there.
 - Several Windows update reports and alerts depend on **Windows diagnostic data** being enabled in Tenant administration → Connectors and tokens → Windows data.
 
