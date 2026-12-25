@@ -13,7 +13,7 @@ lab:
 
 **Goal:** Take the domain-joined clients CL1 and CL2 to Microsoft Entra hybrid join and into Intune, and confirm both steps on the client itself.
 
-Done earlier: users are synced and licensed (Exercise 1.3) and the MDM user scope is **All** (Exercise 2.3). CL1 and CL2 already sit in `OU=Cloud`, yet Connect Sync exports them to Entra ID only once they have written their `userCertificate` – which happens in this lab.
+Done earlier: users are synced and licensed (Exercise 1.3) and the MDM user scope is **All** (Exercise 2.1). CL1 and CL2 already sit in `OU=Cloud`, yet Connect Sync exports them to Entra ID only once they have written their `userCertificate` – which happens in this lab.
 
 1. On DC1, create a GPO named `Intune Auto-Enrollment` in Group Policy Management and link it to `OU=Workstations` (below `OU=Cloud`, with the sub-OUs Finance for CL1 and Sales for CL2).
 2. In the GPO, go to Computer Configuration → Policies → Administrative Templates → Windows Components → MDM, set **Enable automatic MDM enrollment using default Azure AD credentials** to Enabled and select the credential type **User Credential**.
